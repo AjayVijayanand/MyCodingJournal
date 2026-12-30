@@ -124,18 +124,18 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 /* Films */
 
-#films { padding-block: clamp(4.5rem, 9vw, 8rem); background: var(--blue); color: var(--paper); }
+#films { scroll-margin-top: 3.4rem; padding-bottom: clamp(4.5rem, 9vw, 8rem); background: var(--blue); color: var(--paper); }
 .film-credit { color: #c9cffa; }
 
-/* Baby Boy fills its box like a streaming title: a still from the film that fades into
-   the text. */
-.feature { margin-top: 2.5rem; background: var(--ink); }
-.still { position: relative; display: block; }
-.still img { width: 100%; }
-.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 60%, rgb(11 16 69 / 0.45) 84%, var(--ink) 99%); }
-.feature-text { position: relative; margin-top: -3.5%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
+/* Baby Boy opens the section and fills the screen like a streaming title: a still from
+   the film, darkened behind the words. */
+.feature { position: relative; display: grid; align-items: end; height: calc(100svh - 3.4rem); min-height: 34rem; max-height: 68rem; margin-bottom: clamp(4rem, 8vw, 7rem); background: var(--ink); overflow: hidden; }
+.still { position: absolute; inset: 0; }
+.still img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
+.still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.62) 72%, rgb(11 16 69 / 0.95) 94%), linear-gradient(to top right, rgb(11 16 69 / 0.6), rgb(11 16 69 / 0) 42%); }
+.feature-text { position: relative; padding-bottom: clamp(2rem, 6vh, 4.5rem); pointer-events: none; }
 .feature-text a { pointer-events: auto; }
-.feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
+.feature h2 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 /* One line each wherever the box is wide enough */
 .role, .story { text-wrap: balance; }
 .role { color: var(--green); font-size: clamp(1.2rem, 1.75vw, 1.5rem); font-weight: 600; line-height: 1.35; }
@@ -274,13 +274,11 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 @media (max-width: 560px) {
-    .still img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
     .facts .roles li { grid-template-columns: minmax(0, 1fr); padding-block: 0.5rem; }
     .badge { height: 2.25rem; }
     .badge svg { width: 2.25rem; padding: 0.55rem; }
     .strip { grid-template-columns: repeat(3, 1fr); }
     .strip span:nth-child(n + 4) { display: none; }
-    .feature { margin-inline: calc((var(--page) - 100vw) / 2); }
     .nav-links { width: 100%; justify-content: space-between; gap: 0.25rem 0.5rem; }
     .nav .wrap { padding-block: 1.25rem; }
     .nav.scrolled .nav-name { display: none; }
