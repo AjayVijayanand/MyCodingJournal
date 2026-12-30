@@ -10,7 +10,7 @@ Live at <https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/>
 | `index.html` | All the page content: projects, films, photos, about and contact |
 | `style.css` | Layout, and a white, blue, purple and Brawn GP green palette |
 | `script.js` | The nav bar that follows the page, film previews and player, photo viewer, and three hidden extras: start lights, hand cricket and kolams |
-| `projects/` | Stills and a silent teaser of the firefighter tracker for the Projects section |
+| `projects/` | Stills and a silent loop of the firefighter tracker for the Projects section |
 | `films/` | Short silent previews and still images for the Films section |
 | `instagram/` | Five photos and their blue and white versions for the Instagram band |
 | `fonts/` | Anek Latin, self-hosted, with its licence |

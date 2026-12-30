@@ -116,6 +116,8 @@ h1 { color: var(--blue); }
 
 
 .first .still img { object-position: 60% 40%; }
+.first .still video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
+.first .still video.playing { opacity: 1; }
 .build { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); font-weight: 600; }
 .build img { width: 100%; aspect-ratio: 3 / 2; margin-bottom: 0.7rem; object-fit: cover; }
 .build-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-block: 2rem 1rem; }
@@ -141,7 +143,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .still img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
 .still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.62) 72%, rgb(11 16 69 / 0.95) 94%), linear-gradient(to top right, rgb(11 16 69 / 0.6), rgb(11 16 69 / 0) 42%), linear-gradient(to bottom right, rgb(11 16 69 / 0.75), rgb(11 16 69 / 0) 32%); }
 .feature-text { position: relative; padding-bottom: clamp(2rem, 6vh, 4.5rem); pointer-events: none; }
-.feature-text a { pointer-events: auto; }
+.feature-text a, .feature-text button { pointer-events: auto; }
 .feature .on-picture { top: clamp(1.25rem, 3vw, 2.75rem); }
 .feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 /* One line each wherever the box is wide enough */
@@ -197,7 +199,6 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 #viewer[open], #theatre[open], #arcade[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 #viewer img { width: 100%; height: 100%; object-fit: contain; }
 .screen { display: grid; place-items: center; min-height: 0; }
-.screen video { width: 100vw; height: calc(100dvh - 4.5rem); object-fit: contain; }
 .screen iframe { width: min(100vw, (100dvh - 4.5rem) * 16 / 9); aspect-ratio: 16 / 9; border: 0; }
 .viewer-bar { display: flex; justify-content: center; gap: 0.5rem; padding: 0.75rem; }
 .viewer-bar button { padding: 0.5rem 1.2rem 0.4rem; border: 2px solid currentColor; border-radius: 99px; background: none; font-weight: 600; }
