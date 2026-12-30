@@ -589,3 +589,16 @@ h3 {
         display: none;
     }
 }
+
+/* Instagram profile: a header of 158px, then two rows of three square posts */
+
+.instagram {
+    --instagram-width: min(100vw - 2.5rem, 540px);
+    display: block;
+    width: var(--instagram-width);
+    height: calc(158px + var(--instagram-width) * 2 / 3);
+    margin-top: 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--secondary);
+}

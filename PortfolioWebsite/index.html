@@ -8,7 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -302,6 +303,8 @@
             <p>Some of my photography. There is more on Instagram at <a href="https://www.instagram.com/sleepykamkoala/">@sleepykamkoala</a>.</p>
             <div id="gallery-grid" class="gallery"></div>
             <button id="gallery-more" class="more-button" type="button" hidden>Show all photos</button>
+            <h3 class="sub">Latest on Instagram</h3>
+            <iframe class="instagram" src="https://www.instagram.com/sleepykamkoala/embed/" title="Latest posts from @sleepykamkoala on Instagram" loading="lazy" scrolling="no"></iframe>
         </div>
     </section>
 
@@ -318,6 +321,6 @@
         </section>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>
