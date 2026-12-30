@@ -15,7 +15,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- After changing a file whose address ends in ?v=, raise that number everywhere, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=35">
+    <link rel="stylesheet" href="style.css?v=36">
 </head>
 
 <body>
@@ -46,107 +46,126 @@
             </div>
 
             <div class="portrait">
-                <img id="portrait" src="portrait.webp?v=35" width="1100" height="1360" alt="Ajay with a camera resting on his shoulder, tinted blue and white">
+                <img id="portrait" src="portrait.webp?v=36" width="1100" height="1360" alt="Ajay with a camera resting on his shoulder, tinted blue and white">
             </div>
         </div>
     </header>
 
     <main>
-        <section id="projects" class="wrap">
-            <h2>Projects</h2>
-
-            <article class="lead-project">
-                <img src="films/dip-short.jpg" width="960" height="540" alt="A 3D printer’s print head at work, lit in blue">
-                <div>
-                    <h3>FIRST: Indoor tracking for firefighters</h3>
-                    <p>A system that shows a commander where each firefighter is inside a building. I wrote the C++ firmware that lets ESP32 boards measure the distance between them with ultra-wideband radio, and a routine that lets the fixed anchors work out their own positions.</p>
-                    <p>I also tracked down the start-up and receiver bugs, 3D-printed five enclosures and co-produced the demo video.</p>
-                    <p class="meta">Seven-person team, NTU Design and Innovation Project, 2026. C++, ESP32, Qorvo DWM3000</p>
+        <section id="projects">
+            <article class="feature first">
+                <div class="still">
+                    <img src="projects/first-tracker.jpg?v=36" width="2400" height="1206" alt="An open tracker box: an ESP32 board wired to an ultra-wideband radio inside a 3D-printed case">
+                </div>
+                <div class="on-picture wrap">
+                    <h2>Projects</h2>
+                    <p>Firmware, circuits, data and tools.</p>
+                </div>
+                <div class="feature-text wrap">
+                    <h3>FIRST</h3>
+                    <p class="role">I wrote the C++ firmware for a system that tracks firefighters inside buildings.</p>
+                    <p class="story">Firefighter Indoor Real-time Safety and Tracking shows a commander where everyone is, without GPS.</p>
+                    <div class="actions">
+                        <a class="button" href="https://www.instagram.com/reel/DfcaXDzzk0l/">Watch the teaser</a>
+                    </div>
                 </div>
             </article>
 
-            <ul class="projects">
-                <li>
-                    <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/ExcelParse">Excel data-quality checker</a></h3>
-                    <div>
-                        <p>Checks a whole batch of workbooks in one run and marks every problem inside the files. Built and shipped in a day for a family member’s small business.</p>
-                        <details>
-                            <summary>How it works</summary>
-                            <ul>
-                                <li>Fills missing or over-long fields in red, so problems show as soon as the file opens.</li>
-                                <li>Writes live formulas that keep classifying entries as people edit them.</li>
-                                <li>Finds where the real data ends, to avoid false warnings, and summarises the batch in one workbook.</li>
-                            </ul>
-                        </details>
-                        <p class="meta">Python, openpyxl, PyMuPDF</p>
-                    </div>
-                </li>
-                <li>
-                    <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/UniDays/IntroductionToDataScienceAndArtificialIntelligence/MiniProject_TopSongs">Song popularity classifier</a></h3>
-                    <div>
-                        <p>Can a song’s sound predict its streams? Mostly not: our best models reached 43% against 33% for guessing, which suggests popularity depends on things outside the audio.</p>
-                        <details>
-                            <summary>How we tested it</summary>
-                            <ul>
-                                <li>Used about 950 of the most-streamed Spotify songs of 2023 and six audio features.</li>
-                                <li>Compared k-nearest neighbours, a random forest tuned with five-fold cross-validation, and a soft-voting ensemble of the two.</li>
-                                <li>Checked which features each model relied on with permutation importance.</li>
-                            </ul>
-                        </details>
-                        <p class="meta">Group project. Python, scikit-learn, pandas</p>
-                    </div>
-                </li>
-                <li>
-                    <h3>Self-adjusting audio amplifier</h3>
-                    <div>
-                        <p>Keeps its volume steady whether the input is quiet or loud, using a feedback loop on an STM32 with a live Python control layer.</p>
-                        <details>
-                            <summary>What I built and tested</summary>
-                            <ul>
-                                <li>Joined a voltage-controlled amplifier, a power amplifier and a VU meter into one system.</li>
-                                <li>Confirmed a flat response across the audible range.</li>
-                                <li>Fixed the clipping and grounding noise that appeared once the parts were connected.</li>
-                            </ul>
-                        </details>
-                        <p class="meta">NTU EE2073. STM32, Python</p>
-                    </div>
-                </li>
-                <li>
-                    <h3>Electronic stethoscope</h3>
-                    <div>
-                        <p>A three-stage analog circuit that makes faint body sounds loud enough to hear through an earpiece, designed in simulation and measured on an oscilloscope.</p>
-                        <details>
-                            <summary>The three stages</summary>
-                            <ul>
-                                <li>An op-amp preamplifier that boosts the microphone and filters high-frequency noise.</li>
-                                <li>A row of LEDs that shows the signal level using diode thresholds.</li>
-                                <li>An emitter follower that supplies the current a low-impedance earpiece needs.</li>
-                            </ul>
-                        </details>
-                        <p class="meta">NTU EE2102. Op-amps, BJTs, LTspice</p>
-                    </div>
-                </li>
-                <li>
-                    <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/TermComm">TermComm</a></h3>
-                    <div>
-                        <p>A shared chat room and a small blog that run entirely in the terminal, with accounts, admin roles and salted password hashes.</p>
-                        <p class="meta">Python, MongoDB</p>
-                    </div>
-                </li>
-                <li>
-                    <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal">MyCodingJournal</a></h3>
-                    <div>
-                        <p>Everything I’ve written for practice or for fun since 2020, including three cricket simulators, kolam drawings, and data structures in Java.</p>
-                        <p class="meta">Python, C, Java, JavaScript</p>
-                    </div>
-                </li>
-            </ul>
+            <div class="wrap">
+                <ul class="build">
+                    <li><img src="projects/first-prototype.jpg?v=36" width="1200" height="796" loading="lazy" alt="Hands preparing a wire beside a radio board covered in jumper wires">Prototype on the bench</li>
+                    <li><img src="projects/first-worn.jpg?v=36" width="1200" height="796" loading="lazy" alt="The tracker open on someone’s belt, with its boards lit up">Tracker worn on a belt</li>
+                    <li><img src="projects/first-map.jpg?v=36" width="1200" height="796" loading="lazy" alt="A laptop showing two firefighters in a 3D model of a room, with their positions and heart rate">Live view for the commander</li>
+                </ul>
+                <div class="build-notes">
+                    <p>ESP32 boards measure the distance between them with ultra-wideband radio. I also wrote the routine that lets the fixed anchors work out their own positions.</p>
+                    <p>I tracked down the start-up and receiver bugs, 3D-printed five enclosures and <span class="whole">co-produced</span> the demo video.</p>
+                </div>
+                <p class="meta">NTU EE3180 Design and Innovation Project, 2026. Seven-person team. C++, ESP32, Qorvo DWM3000</p>
+
+                <ul class="projects">
+                    <li>
+                        <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/ExcelParse">Excel data-quality checker</a></h3>
+                        <div>
+                            <p>Checks a whole batch of workbooks in one run and marks every problem inside the files. Built and shipped in a day for a family member’s small business.</p>
+                            <details>
+                                <summary>How it works</summary>
+                                <ul>
+                                    <li>Fills missing or over-long fields in red, so problems show as soon as the file opens.</li>
+                                    <li>Writes live formulas that keep classifying entries as people edit them.</li>
+                                    <li>Finds where the real data ends, to avoid false warnings, and summarises the batch in one workbook.</li>
+                                </ul>
+                            </details>
+                            <p class="meta">Python, openpyxl, PyMuPDF</p>
+                        </div>
+                    </li>
+                    <li>
+                        <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/UniDays/IntroductionToDataScienceAndArtificialIntelligence/MiniProject_TopSongs">Song popularity classifier</a></h3>
+                        <div>
+                            <p>Can a song’s sound predict its streams? Mostly not: our best models reached 43% against 33% for guessing, which suggests popularity depends on things outside the audio.</p>
+                            <details>
+                                <summary>How we tested it</summary>
+                                <ul>
+                                    <li>Used about 950 of the most-streamed Spotify songs of 2023 and six audio features.</li>
+                                    <li>Compared k-nearest neighbours, a random forest tuned with five-fold cross-validation, and a soft-voting ensemble of the two.</li>
+                                    <li>Checked which features each model relied on with permutation importance.</li>
+                                </ul>
+                            </details>
+                            <p class="meta">Group project. Python, scikit-learn, pandas</p>
+                        </div>
+                    </li>
+                    <li>
+                        <h3>Self-adjusting audio amplifier</h3>
+                        <div>
+                            <p>Keeps its volume steady whether the input is quiet or loud, using a feedback loop on an STM32 with a live Python control layer.</p>
+                            <details>
+                                <summary>What I built and tested</summary>
+                                <ul>
+                                    <li>Joined a voltage-controlled amplifier, a power amplifier and a VU meter into one system.</li>
+                                    <li>Confirmed a flat response across the audible range.</li>
+                                    <li>Fixed the clipping and grounding noise that appeared once the parts were connected.</li>
+                                </ul>
+                            </details>
+                            <p class="meta">NTU EE2073. STM32, Python</p>
+                        </div>
+                    </li>
+                    <li>
+                        <h3>Electronic stethoscope</h3>
+                        <div>
+                            <p>A three-stage analog circuit that makes faint body sounds loud enough to hear through an earpiece, designed in simulation and measured on an oscilloscope.</p>
+                            <details>
+                                <summary>The three stages</summary>
+                                <ul>
+                                    <li>An op-amp preamplifier that boosts the microphone and filters high-frequency noise.</li>
+                                    <li>A row of LEDs that shows the signal level using diode thresholds.</li>
+                                    <li>An emitter follower that supplies the current a low-impedance earpiece needs.</li>
+                                </ul>
+                            </details>
+                            <p class="meta">NTU EE2102. Op-amps, BJTs, LTspice</p>
+                        </div>
+                    </li>
+                    <li>
+                        <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/TermComm">TermComm</a></h3>
+                        <div>
+                            <p>A shared chat room and a small blog that run entirely in the terminal, with accounts, admin roles and salted password hashes.</p>
+                            <p class="meta">Python, MongoDB</p>
+                        </div>
+                    </li>
+                    <li>
+                        <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal">MyCodingJournal</a></h3>
+                        <div>
+                            <p>Everything I’ve written for practice or for fun since 2020, including three cricket simulators, kolam drawings, and data structures in Java.</p>
+                            <p class="meta">Python, C, Java, JavaScript</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <section id="films">
             <article class="feature">
                 <a class="still" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">
-                    <img src="films/baby-boy.jpg?v=35" width="1920" height="798" alt="A still from Baby Boy: the boy leans over a desk, writing with a white pen">
+                    <img src="films/baby-boy.jpg?v=36" width="1920" height="798" alt="A still from Baby Boy: the boy leans over a desk, writing with a white pen">
                 </a>
                 <div class="on-picture wrap">
                     <h2>Films</h2>
@@ -175,10 +194,10 @@
                     </a>
                 </li>
                 <li>
-                    <a class="film" href="https://www.instagram.com/reel/DTK860Sk8Bc/" target="_blank" rel="noopener" data-preview="films/escendo-trailer.mp4">
-                        <span class="frame"><img src="films/escendo-trailer.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
-                        <span class="film-title">Escendo 2026: Trailer</span>
-                        <span class="film-credit">Shot and edited</span>
+                    <a class="film" href="https://www.instagram.com/reel/DdVZmJqPIMy/" target="_blank" rel="noopener" data-preview="films/agm-2026.mp4">
+                        <span class="frame"><img src="films/agm-2026.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
+                        <span class="film-title">Garage@EEE AGM 2026</span>
+                        <span class="film-credit">Edited, additional camera</span>
                     </a>
                 </li>
                 <li>
@@ -189,17 +208,17 @@
                     </a>
                 </li>
                 <li>
-                    <a class="film" href="https://www.instagram.com/reel/DVP3f6zik6w/" target="_blank" rel="noopener" data-preview="films/open-house.mp4">
-                        <span class="frame"><img src="films/open-house.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
-                        <span class="film-title">Garage@EEE Open House 2026: Advert</span>
-                        <span class="film-credit">Shot and edited</span>
+                    <a class="film" href="https://www.instagram.com/reel/DUkw2QYEYKB/" target="_blank" rel="noopener" data-preview="films/reopening.mp4">
+                        <span class="frame"><img src="films/reopening.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
+                        <span class="film-title">Garage@EEE Reopening</span>
+                        <span class="film-credit">Edited, additional camera</span>
                     </a>
                 </li>
                 <li>
-                    <a class="film" href="https://www.youtube.com/watch?v=8RTjeIiXtQQ" data-youtube="8RTjeIiXtQQ" target="_blank" rel="noopener" data-preview="films/makerspace-2026.mp4">
-                        <span class="frame"><img src="films/makerspace-2026.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></span></span>
-                        <span class="film-title">Makerspace Friendlies 2026: Highlights</span>
-                        <span class="film-credit">Edited</span>
+                    <a class="film" href="https://www.youtube.com/watch?v=pLwIFncCvdU" data-youtube="pLwIFncCvdU" target="_blank" rel="noopener" data-preview="films/makerspace-2025.mp4">
+                        <span class="frame"><img src="films/makerspace-2025.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></span></span>
+                        <span class="film-title">Makerspace Friendlies 2025: Highlights</span>
+                        <span class="film-credit">Edited, additional camera</span>
                     </a>
                 </li>
                 <li>
@@ -245,17 +264,17 @@
                     </a>
                 </li>
                 <li class="extra">
-                    <a class="film" href="https://www.instagram.com/reel/DUkw2QYEYKB/" target="_blank" rel="noopener" data-preview="films/reopening.mp4">
-                        <span class="frame"><img src="films/reopening.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
-                        <span class="film-title">Garage@EEE 2026: Reopening</span>
-                        <span class="film-credit">Edited, additional camera</span>
+                    <a class="film" href="https://www.instagram.com/reel/DVP3f6zik6w/" target="_blank" rel="noopener" data-preview="films/open-house.mp4">
+                        <span class="frame"><img src="films/open-house.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
+                        <span class="film-title">Garage@EEE Open House 2026: Advert</span>
+                        <span class="film-credit">Shot and edited</span>
                     </a>
                 </li>
                 <li class="extra">
-                    <a class="film" href="https://www.instagram.com/reel/DdVZmJqPIMy/" target="_blank" rel="noopener" data-preview="films/agm-2026.mp4">
-                        <span class="frame"><img src="films/agm-2026.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
-                        <span class="film-title">Garage@EEE 2026: AGM</span>
-                        <span class="film-credit">Edited, additional camera</span>
+                    <a class="film" href="https://www.instagram.com/reel/DTK860Sk8Bc/" target="_blank" rel="noopener" data-preview="films/escendo-trailer.mp4">
+                        <span class="frame"><img src="films/escendo-trailer.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
+                        <span class="film-title">Escendo 2026: Trailer</span>
+                        <span class="film-credit">Shot and edited</span>
                     </a>
                 </li>
                 <li class="extra">
@@ -287,10 +306,10 @@
                     </a>
                 </li>
                 <li class="extra">
-                    <a class="film" href="https://www.youtube.com/watch?v=pLwIFncCvdU" data-youtube="pLwIFncCvdU" target="_blank" rel="noopener" data-preview="films/makerspace-2025.mp4">
-                        <span class="frame"><img src="films/makerspace-2025.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></span></span>
-                        <span class="film-title">Makerspace Friendlies 2025: Highlights</span>
-                        <span class="film-credit">Edited, additional camera</span>
+                    <a class="film" href="https://www.youtube.com/watch?v=8RTjeIiXtQQ" data-youtube="8RTjeIiXtQQ" target="_blank" rel="noopener" data-preview="films/makerspace-2026.mp4">
+                        <span class="frame"><img src="films/makerspace-2026.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></span></span>
+                        <span class="film-title">Makerspace Friendlies 2026: Highlights</span>
+                        <span class="film-credit">Edited</span>
                     </a>
                 </li>
                 </ul>
@@ -364,7 +383,7 @@
 
         <section id="photos">
             <div class="photos-banner">
-                <img src="photos-banner.webp?v=35" width="2400" height="1079" loading="lazy" alt="Ajay photographing a snow-streaked mountain in Canada">
+                <img src="photos-banner.webp?v=36" width="2400" height="1079" loading="lazy" alt="Ajay photographing a snow-streaked mountain in Canada">
                 <div class="on-picture wrap">
                     <h2>Photos</h2>
                     <p>Race cars, street corners, mountains and city lights, from Singapore to Canada.</p>
@@ -382,11 +401,11 @@
                 <p>New photos and montages land on my Instagram first: race nights, long trips and whatever I had a camera out for.</p>
             </div>
             <a class="strip" href="https://www.instagram.com/sleepykamkoala/" aria-label="See my latest posts on Instagram">
-                <span><img src="instagram/1.jpg?v=35" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/1-blue.jpg?v=35" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/2.jpg?v=35" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/2-blue.jpg?v=35" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/3.jpg?v=35" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/3-blue.jpg?v=35" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/4.jpg?v=35" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/4-blue.jpg?v=35" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/5.jpg?v=35" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/5-blue.jpg?v=35" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/1.jpg?v=36" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/1-blue.jpg?v=36" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/2.jpg?v=36" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/2-blue.jpg?v=36" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/3.jpg?v=36" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/3-blue.jpg?v=36" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/4.jpg?v=36" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/4-blue.jpg?v=36" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/5.jpg?v=36" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/5-blue.jpg?v=36" width="560" height="700" alt="" loading="lazy"></span>
             </a>
         </section>
 
@@ -394,7 +413,7 @@
             <div class="wrap">
                 <h2>About</h2>
                 <div class="bio">
-                    <img src="ajay.jpg?v=35" width="1600" height="1066" loading="lazy" alt="Ajay smiling in front of snow-capped mountains in Canada">
+                    <img src="ajay.jpg?v=36" width="1600" height="1066" loading="lazy" alt="Ajay smiling in front of snow-capped mountains in Canada">
                     <div>
                         <p>What I enjoy most is using technology to help people: automating a tedious workflow, or building a tool that gives someone their afternoon back.</p>
                         <p>Engineering taught me how systems work underneath, from op-amps to microcontrollers. Photography and film taught me to notice things and to finish what I start.</p>
@@ -559,6 +578,6 @@
         </div>
     </dialog>
 
-    <script src="script.js?v=35"></script>
+    <script src="script.js?v=36"></script>
 </body>
 </html>
