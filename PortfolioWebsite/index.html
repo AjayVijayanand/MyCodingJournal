@@ -15,7 +15,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -57,7 +57,7 @@
             <article class="lead-project">
                 <img src="films/dip-short.jpg" width="960" height="540" alt="A 3D printer's print head at work, lit in blue">
                 <div>
-                    <h3>Indoor tracking for firefighters</h3>
+                    <h3>FIRST: indoor tracking for firefighters</h3>
                     <p>A system that shows a commander where each firefighter is inside a building. I wrote the C++ firmware that lets ESP32 boards measure the distance between them with ultra-wideband radio, and a routine that lets the fixed anchors work out their own positions.</p>
                     <p>I also tracked down the start-up and receiver bugs, 3D-printed five enclosures and co-produced the demo video.</p>
                     <p class="meta">Seven-person team, NTU Design and Innovation Project, 2026. C++, ESP32, Qorvo DWM3000</p>
@@ -147,15 +147,16 @@
                 <h2>Films</h2>
                 <p class="intro">I shoot and edit for Garage@EEE, NTU's student makerspace, and for myself. "Additional camera" means others filmed with me.</p>
 
-                <article class="lead-film">
-                    <div class="player" id="baby-boy" data-youtube="R_5pw_DuFlo">
-                        <img src="https://i.ytimg.com/vi/R_5pw_DuFlo/maxresdefault.jpg" width="1280" height="720" alt="Baby Boy film poster: a boy in a white shirt sitting alone on a park bench">
-                        <a class="button" href="https://www.youtube.com/watch?v=R_5pw_DuFlo">Play the film</a>
-                    </div>
+                <article class="feature">
+                    <a class="still" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">
+                        <img src="films/baby-boy.jpg" width="1280" height="532" alt="A still from Baby Boy: a boy at a shop counter holds a gift box and gives a thumbs up">
+                        <span class="button">Play the film</span>
+                    </a>
+                    <h3>Baby Boy</h3>
                     <div>
-                        <h3>Baby Boy</h3>
+                        <p class="role">I was the cinematographer on this 2025 short film.</p>
                         <p>A boy who spends his days alone sets out with a letter and a gift for his mother's birthday. Written, directed and edited by Adrin Manohar.</p>
-                        <p class="meta">Cinematographer. Short film, 2025. <a href="https://www.imdb.com/name/nm17323222/">My IMDb page</a></p>
+                        <p><a href="https://www.imdb.com/name/nm17323222/">See my IMDb page</a></p>
                     </div>
                 </article>
 
@@ -164,7 +165,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DTK860Sk8Bc/" target="_blank" rel="noopener" data-preview="films/escendo-trailer.mp4">
                         <span class="frame"><img src="films/escendo-trailer.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Escendo 2026 trailer</span>
+                        <span class="film-title">Escendo Trailer 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -172,7 +173,7 @@
                 <li>
                     <a class="film" href="https://www.youtube.com/watch?v=cO3Ha3qN7KE" data-youtube="cO3Ha3qN7KE" target="_blank" rel="noopener" data-preview="films/top10-2526.mp4">
                         <span class="frame"><img src="films/top10-2526.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Garage@EEE Top 10, 2025/26</span>
+                        <span class="film-title">Garage@EEE Top 10 2025/26</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -180,7 +181,7 @@
                 <li>
                     <a class="film" href="https://www.youtube.com/watch?v=HDtD8xRlmwU" data-youtube="HDtD8xRlmwU" target="_blank" rel="noopener" data-preview="films/garagehighs-2526.mp4">
                         <span class="frame"><img src="films/garagehighs-2526.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">GarageHighs 2025/26</span>
+                        <span class="film-title">Garage Highlights 2025/26</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -188,7 +189,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DVP3f6zik6w/" target="_blank" rel="noopener" data-preview="films/open-house.mp4">
                         <span class="frame"><img src="films/open-house.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">NTU Open House 2026</span>
+                        <span class="film-title">Garage@EEE Open House Advert 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -196,7 +197,7 @@
                 <li>
                     <a class="film" href="https://www.youtube.com/watch?v=8RTjeIiXtQQ" data-youtube="8RTjeIiXtQQ" target="_blank" rel="noopener" data-preview="films/makerspace-2026.mp4">
                         <span class="frame"><img src="films/makerspace-2026.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Makerspace Friendlies 2026</span>
+                        <span class="film-title">Makerspace Friendlies Highlights 2026</span>
                         <span class="film-credit">Edited</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -204,7 +205,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DYFCni5vDzo/" target="_blank" rel="noopener" data-preview="films/innofest.mp4">
                         <span class="frame"><img src="films/innofest.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Innofest 2026 trailer</span>
+                        <span class="film-title">Innofest Trailer 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -212,7 +213,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=RrEjwhYLSgU" data-youtube="RrEjwhYLSgU" target="_blank" rel="noopener" data-preview="films/ideasjam-2026.mp4">
                         <span class="frame"><img src="films/ideasjam-2026.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">IdeasJam 2026</span>
+                        <span class="film-title">IdeasJam Highlights 2026</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -220,7 +221,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.instagram.com/reel/Dcu-kOOSCQv/" target="_blank" rel="noopener" data-preview="films/top10-2627.mp4">
                         <span class="frame"><img src="films/top10-2627.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Garage@EEE Top 10, 2026/27</span>
+                        <span class="film-title">Garage@EEE Top 10 2026/27</span>
                         <span class="film-credit">Additional camera and editing</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -228,7 +229,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.instagram.com/reel/DO-0Exok1js/" target="_blank" rel="noopener" data-preview="films/escendo-prelude.mp4">
                         <span class="frame"><img src="films/escendo-prelude.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Escendo 2026 prelude</span>
+                        <span class="film-title">Escendo Prelude 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -244,7 +245,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.instagram.com/reel/DUkw2QYEYKB/" target="_blank" rel="noopener" data-preview="films/reopening.mp4">
                         <span class="frame"><img src="films/reopening.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Garage@EEE reopening</span>
+                        <span class="film-title">Garage@EEE Reopening 2026</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -260,7 +261,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=VHP65hTBjVo" data-youtube="VHP65hTBjVo" target="_blank" rel="noopener" data-preview="films/geeenius.mp4">
                         <span class="frame"><img src="films/geeenius.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">GEEENIUS 2025</span>
+                        <span class="film-title">GEEENIUS Highlights 2025</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -268,7 +269,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=oW5rOHZjOd8" data-youtube="oW5rOHZjOd8" target="_blank" rel="noopener" data-preview="films/makerspace-interviews.mp4">
                         <span class="frame"><img src="films/makerspace-interviews.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Makerspace Friendlies 2026: team interviews</span>
+                        <span class="film-title">Makerspace Friendlies: Team Interviews 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -276,7 +277,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=refsVzNXU60" data-youtube="refsVzNXU60" target="_blank" rel="noopener" data-preview="films/garagehighs-2425.mp4">
                         <span class="frame"><img src="films/garagehighs-2425.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">GarageHighs 2024/25</span>
+                        <span class="film-title">Garage Highlights 2024/25</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -284,7 +285,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=E_BGJBZYnHg" data-youtube="E_BGJBZYnHg" target="_blank" rel="noopener" data-preview="films/ideasjam-2025.mp4">
                         <span class="frame"><img src="films/ideasjam-2025.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">IdeasJam 2025</span>
+                        <span class="film-title">IdeasJam Highlights 2025</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -292,7 +293,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=Bx8YbvXCJHg" data-youtube="Bx8YbvXCJHg" target="_blank" rel="noopener">
                         <span class="frame"><img src="films/escendo-2025.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Escendo 2025</span>
+                        <span class="film-title">Escendo Highlights 2025</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -300,7 +301,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=pLwIFncCvdU" data-youtube="pLwIFncCvdU" target="_blank" rel="noopener" data-preview="films/makerspace-2025.mp4">
                         <span class="frame"><img src="films/makerspace-2025.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Makerspace Friendlies 2025</span>
+                        <span class="film-title">Makerspace Friendlies Highlights 2025</span>
                         <span class="film-credit">Edited, additional camera</span>
                         <span class="film-where">Plays here</span>
                     </a>
@@ -311,17 +312,9 @@
                 <h3 class="group">Made for phones</h3>
                 <ul class="film-grid tall">
                 <li>
-                    <a class="film" href="https://www.instagram.com/reel/DUcclOngWDI/" target="_blank" rel="noopener" data-preview="films/ideasjam-teaser.mp4">
-                        <span class="frame"><img src="films/ideasjam-teaser.jpg" width="540" height="960" alt="" loading="lazy"></span>
-                        <span class="film-title">IdeasJam 2026 teaser</span>
-                        <span class="film-credit">Additional camera</span>
-                        <span class="film-where">Opens Instagram</span>
-                    </a>
-                </li>
-                <li>
                     <a class="film" href="https://www.instagram.com/reel/DSj9VOeEbU2/" target="_blank" rel="noopener" data-preview="films/makerspace-launcher.mp4">
                         <span class="frame"><img src="films/makerspace-launcher.jpg" width="540" height="960" alt="" loading="lazy"></span>
-                        <span class="film-title">Ball Launcher Workshop</span>
+                        <span class="film-title">Makerspace Friendlies: Ball Launcher Workshop 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -329,7 +322,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DQOD5ISkY2u/" target="_blank" rel="noopener" data-preview="films/makerspace-maze.mp4">
                         <span class="frame"><img src="films/makerspace-maze.jpg" width="540" height="960" alt="" loading="lazy"></span>
-                        <span class="film-title">Behind the Maze</span>
+                        <span class="film-title">Makerspace Friendlies: Behind the Maze 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -337,7 +330,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DTARCzREUcq/" target="_blank" rel="noopener" data-preview="films/makerspace-vision.mp4">
                         <span class="frame"><img src="films/makerspace-vision.jpg" width="540" height="960" alt="" loading="lazy"></span>
-                        <span class="film-title">Computer Vision Workshop</span>
+                        <span class="film-title">Makerspace Friendlies: Computer Vision Workshop 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -345,7 +338,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DOIAh1DkX2o/" target="_blank" rel="noopener" data-preview="films/makerspace-ad.mp4">
                         <span class="frame"><img src="films/makerspace-ad.jpg" width="540" height="960" alt="" loading="lazy"></span>
-                        <span class="film-title">Makerspace Friendlies website ad</span>
+                        <span class="film-title">Makerspace Friendlies: Website Advert 2026</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -357,7 +350,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/Dbnyv7pTjF8/" target="_blank" rel="noopener" data-preview="films/canada.mp4">
                         <span class="frame"><img src="films/canada.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Canada</span>
+                        <span class="film-title">Canada in Five Chapters</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -365,7 +358,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DeUVHQhzeCN/" target="_blank" rel="noopener" data-preview="films/car-meet.mp4">
                         <span class="frame"><img src="films/car-meet.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Night car meet</span>
+                        <span class="film-title">Nights Out and Away We Go</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -373,7 +366,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DfcaXDzzk0l/" target="_blank" rel="noopener" data-preview="films/dip-short.mp4">
                         <span class="frame"><img src="films/dip-short.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">The scene no one asked for</span>
+                        <span class="film-title">FIRST - Project Teaser</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -381,7 +374,7 @@
                 <li>
                     <a class="film" href="https://www.instagram.com/reel/DG3GfdspcdF/" target="_blank" rel="noopener" data-preview="films/workspace.mp4">
                         <span class="frame"><img src="films/workspace.jpg" width="960" height="540" alt="" loading="lazy"></span>
-                        <span class="film-title">Workspace</span>
+                        <span class="film-title">Workspace Montage</span>
                         <span class="film-credit">Shot and edited</span>
                         <span class="film-where">Opens Instagram</span>
                     </a>
@@ -396,13 +389,20 @@
             <div id="gallery" class="gallery"></div>
             <button class="button outline" type="button" id="more-photos" hidden>Show all photos</button>
 
-            <div class="instagram-row">
-                <div>
-                    <h3>Newest on Instagram</h3>
-                    <p>I post as <a href="https://www.instagram.com/sleepykamkoala/">@sleepykamkoala</a>.</p>
-                </div>
-                <iframe class="instagram" src="https://www.instagram.com/sleepykamkoala/embed/" title="Latest posts from @sleepykamkoala on Instagram" loading="lazy" scrolling="no"></iframe>
+        </section>
+
+        <section class="instagram" aria-labelledby="instagram-name">
+            <div class="wrap">
+                <h2 id="instagram-name"><a href="https://www.instagram.com/sleepykamkoala/">@sleepykamkoala</a></h2>
+                <p>New photos and montages land on my Instagram first: race nights, long trips and whatever I had a camera out for.</p>
             </div>
+            <a class="strip" href="https://www.instagram.com/sleepykamkoala/" aria-label="See my latest posts on Instagram">
+                <span><img src="instagram/1.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/1-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/2.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/2-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/3.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/3-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/4.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/4-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/5.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/5-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+            </a>
         </section>
 
         <section id="about">
@@ -495,7 +495,7 @@
                 <a href="https://www.instagram.com/sleepykamkoala/">Instagram</a>
                 <a href="https://www.imdb.com/name/nm17323222/">IMDb</a>
             </nav>
-            <p class="keyboard-hint">If you have a keyboard, try the Konami code.</p>
+            <p class="hint">Formula 1 fan? <span class="with-keyboard">Try the Konami code.</span><span class="with-touch">Tap my portrait five times.</span></p>
         </div>
     </footer>
 
@@ -511,8 +511,12 @@
         <div class="screen"></div>
         <div class="viewer-bar"><button type="button" data-close autofocus>Close</button></div>
     </dialog>
-    <p id="toast" role="status"></p>
+    <dialog id="lights" tabindex="-1" aria-label="Formula 1 start lights">
+        <canvas aria-hidden="true"></canvas>
+        <div class="verdict" role="status"></div>
+        <div class="viewer-bar"><button type="button" data-again hidden>Go again</button><button type="button" data-close>Close</button></div>
+    </dialog>
 
-    <script src="script.js?v=5"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>
