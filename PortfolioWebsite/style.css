@@ -43,9 +43,9 @@ a:hover { color: var(--purple); text-decoration-thickness: 3px; }
 .skip:focus { left: 1rem; top: 1rem; padding: 0.5rem 1rem; background: var(--paper); }
 
 h1, h2, h3, .nav-name, .email { font-stretch: 125%; text-wrap: balance; }
-h1 { font-size: clamp(3.4rem, 7.2vw, 6rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
-h1 span { display: block; }
-h1 span + span { margin-top: 0.12em; }
+h1 { font-size: min(5.4vw, 4.75rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
+h1 span { display: block; white-space: nowrap; }
+h1 span + span { margin-top: 0.1em; }
 h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
 h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 
@@ -98,7 +98,8 @@ h1 { color: var(--blue); }
 
 .hero-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
 .hero-text { align-self: center; padding-block: 2rem 4rem; }
-.hero-text p { max-width: 34rem; text-wrap: balance; margin-top: 1.5rem; font-size: 1.25rem; }
+.hero-text p span { display: block; text-wrap: balance; }
+.hero-text p { max-width: 36rem; margin-top: 1.5rem; font-size: 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
 .portrait { position: relative; }
@@ -183,8 +184,8 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .strip span:hover .tint { opacity: 0; }
 .instagram :focus-visible { outline-color: var(--blue); }
 
-#viewer, #theatre, #cricket { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--ink); color: var(--paper); }
-#viewer[open], #theatre[open], #cricket[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#viewer, #theatre, #arcade { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--ink); color: var(--paper); }
+#viewer[open], #theatre[open], #arcade[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 #viewer img { width: 100%; height: 100%; object-fit: contain; }
 .screen { display: grid; place-items: center; min-height: 0; }
 .screen iframe { width: min(100vw, (100dvh - 4.5rem) * 16 / 9); aspect-ratio: 16 / 9; border: 0; }
@@ -226,18 +227,32 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 /* Konami code */
 
-.match { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 5vw, 5rem); align-items: center; min-height: 0; padding: clamp(1.25rem, 4vw, 4rem) clamp(1.25rem, 4vw, 4rem) 0; }
-.match canvas { width: 100%; height: 100%; min-height: 0; }
-.innings { max-width: 32rem; }
-.score { margin-top: 1rem; font-size: 1.25rem; font-weight: 600; }
-.score strong { margin-right: 0.15em; color: var(--green); font-size: clamp(3rem, 7vw, 5.5rem); font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; }
-.umpire { min-height: 4.6em; text-wrap: balance; margin-top: 0.75rem; font-size: 1.25rem; }
-.shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1rem; }
+#arcade { user-select: none; touch-action: manipulation; }
+.panel { min-height: 0; outline: 0; }
+#arcade .panel[hidden] { display: none; }
+#lights { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+#lights canvas { grid-area: 1 / 1; width: 100%; height: 100%; }
+.verdict { grid-area: 1 / 1; place-self: end center; margin: 1rem; padding: 1.25rem 2rem; background: var(--paper); color: var(--ink); font-size: 1.25rem; text-align: center; }
+.verdict { text-wrap: balance; }
+.verdict:has(strong) { align-self: center; }
+.verdict:empty { display: none; }
+.verdict strong { display: block; color: var(--blue); font-size: clamp(3rem, 10vw, 7rem); font-weight: 700; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; }
+#cricket { place-self: center; width: min(44rem, 100vw - 2.5rem); max-height: 100%; overflow-y: auto; padding: 4px; text-align: center; }
+.score { margin-top: 0.5rem; color: var(--green); font-size: 1.35rem; font-weight: 600; }
+.hands { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(1rem, 4vh, 2.5rem); font-size: 1.25rem; font-weight: 600; }
+.hands strong { display: block; font-size: min(24vh, 28vw, 13rem); font-weight: 700; font-stretch: 125%; line-height: 1; }
+.umpire { display: grid; align-content: center; min-height: 4.8em; margin-block: 0.5rem; font-size: 1.25rem; text-wrap: balance; }
+.shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
 .shots button { padding: 0.6rem 0 0.5rem; border: 2px solid var(--green); border-radius: 99px; background: var(--green); color: var(--ink); font-size: 1.35rem; font-weight: 700; }
 .shots button:hover { background: var(--paper); border-color: var(--paper); }
 .shots button:disabled { opacity: 0.35; }
-.source { margin-top: 1.5rem; color: #c9cffa; font-size: 1rem; }
+.source { margin-top: 1.25rem; color: #c9cffa; font-size: 1rem; text-align: center; }
 .source a { color: inherit; }
+#kolam { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: clamp(1.25rem, 4vh, 3rem) 1.25rem 0; }
+#kolam canvas { width: 100%; height: 100%; min-height: 0; }
+#arcade .viewer-bar { flex-wrap: wrap; }
+#arcade [aria-pressed='true'] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+#arcade .next { background: var(--green); border-color: var(--green); color: var(--ink); }
 .viewer-bar button[hidden] { display: none; }
 
 @media (max-width: 1150px) {
@@ -245,13 +260,10 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
     .nav-links { column-gap: 1rem; }
 }
 
-@media (max-width: 900px) and (orientation: portrait) {
-    .match { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-}
-
 @media (max-width: 900px) {
     .hero-body, .lead-project, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
     .leadership dd { grid-column: auto; margin-top: 0; }
+    h1 { font-size: min(10.4vw, 4.75rem); }
     .hero-text { padding-block: 1.5rem 0; }
     .hero::before, .nav:not(.scrolled)::before { display: none; }
     .portrait::before { content: ''; position: absolute; inset: 0 -50vw 0 -2rem; background: var(--green); clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%); }
@@ -279,6 +291,11 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 .with-touch { display: none; }
+@media (max-height: 560px) {
+    #cricket h2, #cricket .source { display: none; }
+    .umpire { min-height: 3em; }
+}
+
 @media (hover: none) {
     .with-keyboard { display: none; }
     .with-touch { display: inline; }

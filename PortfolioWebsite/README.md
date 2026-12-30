@@ -9,7 +9,7 @@ Live at <https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/>
 | --- | --- |
 | `index.html` | All the page content: projects, films, photos, about and contact |
 | `style.css` | Layout, and a white, blue, purple and Brawn GP green palette |
-| `script.js` | The nav bar that follows the page, film previews and player, photo viewer, and a hidden game of hand cricket |
+| `script.js` | The nav bar that follows the page, film previews and player, photo viewer, and three hidden extras: start lights, hand cricket and kolams |
 | `films/` | Short silent previews and still images for the Films section |
 | `instagram/` | Five photos and their blue and white versions for the Instagram band |
 | `fonts/` | Anek Latin, self-hosted, with its licence |
