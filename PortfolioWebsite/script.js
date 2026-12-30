@@ -144,7 +144,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       update(entry.target);
     });
   }, { threshold: 0.4 });
-  const previews = films.map((film) => film.querySelector('video'));
+  const previews = films.map((film) => film.querySelector('video')).filter(Boolean);
   previews.forEach((video) => observer.observe(video));
 
   pauseButton.hidden = false;
@@ -171,7 +171,7 @@ films.forEach((film) => {
     player.title = title;
     player.allow = 'autoplay; encrypted-media; fullscreen';
     player.allowFullscreen = true;
-    frame.querySelector('video').pause();
+    frame.querySelector('video')?.pause();
     frame.classList.add('playing');
     frame.replaceChildren(player);
     player.focus();
