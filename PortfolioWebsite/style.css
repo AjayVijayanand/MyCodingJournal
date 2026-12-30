@@ -89,7 +89,7 @@ h1 { color: var(--blue); }
 /* The green slab runs to the right and top edges of the window; the portrait stands on the bottom edge */
 .portrait { position: relative; }
 .portrait::before { content: ''; position: absolute; left: 6%; right: -50vw; top: -12rem; bottom: 0; background: var(--green); clip-path: polygon(11rem 0, 100% 0, 100% 100%, 0 100%); }
-.portrait canvas, .portrait img { position: relative; display: block; width: min(100%, 36rem); aspect-ratio: 550 / 680; margin-inline: auto; object-fit: cover; touch-action: pan-y; }
+.portrait img { position: relative; width: min(100%, 36rem); margin-inline: auto; touch-action: manipulation; }
 
 /* Projects */
 
@@ -113,24 +113,20 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 #films .meta, .film-credit { color: #c9cffa; }
 #films .meta a { color: inherit; }
 
-/* Baby Boy: the poster in a green box, the same call-out as the Instagram band */
-.feature { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(1.5rem, 3vw, 2.75rem); margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2.75rem); background: var(--green); color: var(--ink); }
-.still { align-self: start; display: block; background: var(--ink); }
-.still img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-#films .feature .button { background: var(--blue); border-color: var(--blue); color: var(--paper); }
-#films .feature .button.quiet { background: none; color: var(--blue); }
-#films .feature .button:hover { background: var(--purple); border-color: var(--purple); color: var(--paper); }
-#films .feature :focus-visible, #films .still:focus-visible { outline-color: var(--blue); }
-.feature h3 { grid-column: 1 / -1; margin: 0 0 -0.02em -0.05em; color: var(--blue); font-size: clamp(3.75rem, 11vw, 10rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
-/* The text starts level with the top of the poster and the buttons end level with its bottom */
-.feature-text { display: flex; flex-direction: column; }
-.feature-text p { text-wrap: balance; }
-.story { font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.4; }
-.feature p + p { margin-top: 0.75rem; }
-.made-by { font-size: 1rem; }
-.feature .actions { margin-top: auto; padding-top: 1.5rem; }
-.role { margin-top: -0.3em; font-size: clamp(1.5rem, 2.1vw, 1.75rem); font-weight: 600; line-height: 1.25; }
-
+/* Baby Boy fills its box like a streaming title. The poster's own lettering is the
+   headline, and the picture fades out above its "Full Movie" caption to make room for the text. */
+.feature { margin-top: 2.5rem; background: var(--ink); }
+.still { position: relative; display: block; }
+.still img { width: 100%; }
+.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.3) 62%, rgb(11 16 69 / 0.9) 73%, var(--ink) 80%); }
+.feature-text { position: relative; margin-top: -14.5%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
+.feature-text a { pointer-events: auto; }
+.keep { white-space: nowrap; }
+.role { font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 600; line-height: 1.25; }
+.story { max-width: 42rem; margin-top: 0.5rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.45; text-wrap: balance; }
+.feature .actions { margin-top: 1.5rem; }
+.feature .button svg { width: 1.1em; margin: -0.15em 0.4em 0 -0.35em; vertical-align: middle; fill: currentColor; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .group { margin: 4rem 0 1.25rem; }
 .group-note { margin: -0.75rem 0 1.25rem; color: #c9cffa; }
@@ -160,7 +156,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .gallery button[hidden] { display: none; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Instagram: my photos as halftones, each turning back into the photo when pointed at */
+/* Instagram: my photos in blue and white, each turning back into the photo when pointed at */
 
 .instagram { padding-top: clamp(3.5rem, 7vw, 6rem); background: var(--green); }
 .instagram h2 { font-size: clamp(1.9rem, 8.6vw, 8.25rem); letter-spacing: -0.045em; }
@@ -170,8 +166,8 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .strip { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 2.5rem; }
 .strip span { position: relative; aspect-ratio: 4 / 5; }
 .strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.strip .dots { transition: opacity 0.35s; }
-.strip span:hover .dots { opacity: 0; }
+.strip .tint { transition: opacity 0.35s; }
+.strip span:hover .tint { opacity: 0; }
 .instagram :focus-visible { outline-color: var(--blue); }
 
 #viewer, #theatre, #lights { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--ink); color: var(--paper); }
@@ -217,10 +213,10 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .viewer-bar button[hidden] { display: none; }
 
 @media (max-width: 900px) {
-    .hero-body, .lead-project, .feature, .bio, .facts { grid-template-columns: minmax(0, 1fr); }
+    .hero-body, .lead-project, .bio, .facts { grid-template-columns: minmax(0, 1fr); }
     .hero-text { padding-block: 1.5rem 0; }
     .portrait::before { top: 0; left: -2rem; clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%); }
-    .portrait canvas, .portrait img { width: min(100%, 26rem); }
+    .portrait img { width: min(100%, 26rem); }
     .film-grid, .film-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .projects > li { grid-template-columns: minmax(0, 1fr); }
 }
@@ -231,8 +227,6 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
     .strip { grid-template-columns: repeat(3, 1fr); }
     .strip span:nth-child(n + 4) { display: none; }
     .feature { margin-inline: calc((var(--page) - 100vw) / 2); }
-    .feature h3 { font-size: 17vw; }
-    .role { margin-top: 0; }
     .nav-links { gap: 0.25rem 1.1rem; }
     .film-grid { gap: 1.5rem 0.9rem; }
     .film-title, .film-credit { font-size: 1rem; }
@@ -243,7 +237,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 @media (hover: none) {
     .with-keyboard { display: none; }
     .with-touch { display: inline; }
-    .strip span:nth-child(even) .dots { opacity: 0; }
+    .strip span:nth-child(even) .tint { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

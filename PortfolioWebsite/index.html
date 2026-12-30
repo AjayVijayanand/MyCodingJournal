@@ -15,7 +15,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 
 <body>
@@ -44,8 +44,7 @@
             </div>
 
             <div class="portrait">
-                <canvas id="portrait" role="img" aria-label="Halftone portrait of Ajay with a camera resting on his shoulder"></canvas>
-                <noscript><img src="ajay.jpg" alt="Ajay with a camera resting on his shoulder"></noscript>
+                <img id="portrait" src="portrait.webp" width="1100" height="1360" alt="Ajay with a camera resting on his shoulder, tinted blue and white">
             </div>
         </div>
     </header>
@@ -148,16 +147,15 @@
                 <p class="intro">I shoot and edit for Garage@EEE, NTU's student makerspace, and for myself.</p>
 
                 <article class="feature">
-                    <h3>Baby Boy</h3>
+                    <h3 class="unseen">Baby Boy</h3>
                     <a class="still" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">
-                        <img src="films/baby-boy.jpg" width="1280" height="720" alt="Baby Boy film poster: a boy in a white shirt sitting alone on a park bench">
+                        <img src="films/baby-boy.jpg" width="1280" height="720" alt="Baby Boy, an Adrin Manohar short: a boy in a white shirt sits alone on a park bench">
                     </a>
                     <div class="feature-text">
-                        <p class="role">I was the cinematographer.</p>
-                        <p class="story">A boy who spends his days alone sets out with a letter for his mother's birthday.</p>
-                        <p class="made-by">Written, directed and edited by Adrin Manohar.</p>
+                        <p class="role">Short film, 2025. <span class="keep">I was the cinematographer.</span></p>
+                        <p class="story">A boy who spends his days alone sets out with a letter for his mother's birthday. Written, directed and edited by Adrin&nbsp;Manohar.</p>
                         <div class="actions">
-                            <a class="button" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">Play the film</a>
+                            <a class="button" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play</a>
                             <a class="button quiet" href="https://www.imdb.com/name/nm17323222/">See my IMDb page</a>
                         </div>
                     </div>
@@ -375,11 +373,11 @@
                 <p>New photos and montages land on my Instagram first: race nights, long trips and whatever I had a camera out for.</p>
             </div>
             <a class="strip" href="https://www.instagram.com/sleepykamkoala/" aria-label="See my latest posts on Instagram">
-                <span><img src="instagram/1.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/1-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/2.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/2-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/3.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/3-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/4.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/4-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/5.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/5-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/1.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/1-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/2.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/2-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/3.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/3-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/4.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/4-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/5.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/5-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
             </a>
         </section>
 
@@ -495,6 +493,6 @@
         <div class="viewer-bar"><button type="button" data-again hidden>Go again</button><button type="button" data-close>Close</button></div>
     </dialog>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=11"></script>
 </body>
 </html>
