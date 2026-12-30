@@ -118,8 +118,8 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .feature { margin-top: 2.5rem; background: var(--ink); }
 .still { position: relative; display: block; }
 .still img { width: 100%; }
-.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 45%, rgb(11 16 69 / 0.6) 74%, var(--ink) 97%); }
-.feature-text { position: relative; margin-top: -9%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
+.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 60%, rgb(11 16 69 / 0.45) 84%, var(--ink) 99%); }
+.feature-text { position: relative; margin-top: -3.5%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
 .feature-text a { pointer-events: auto; }
 .feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 /* One line each wherever the box is wide enough */
@@ -233,7 +233,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 @media (max-width: 560px) {
-    .still img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 28% 50%; }
+    .still img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 60% 50%; }
     .facts .roles li { grid-template-columns: minmax(0, 1fr); padding-block: 0.5rem; }
     .badge { height: 2.25rem; }
     .badge svg { width: 2.25rem; padding: 0.55rem; }
