@@ -11,6 +11,13 @@ function youtube(id, title) {
   return frame;
 }
 
+// The FIRST teaser is kept in this folder, without its music
+function ownVideo(address, title) {
+  const video = document.createElement('video');
+  Object.assign(video, { src: address, controls: true, autoplay: true, muted: true, playsInline: true, title });
+  return video;
+}
+
 // The section links stay on screen and underline the section being read.
 
 const nav = document.querySelector('.nav');
@@ -39,12 +46,12 @@ const screen = theatre.querySelector('.screen');
 theatre.querySelector('[data-close]').addEventListener('click', () => theatre.close());
 theatre.addEventListener('close', () => screen.replaceChildren());   // stops the sound
 
-document.querySelectorAll('[data-youtube]').forEach((link) => {
+document.querySelectorAll('[data-youtube], [data-video]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;   // let people open a new tab
     event.preventDefault();
     const title = link.dataset.title || link.querySelector('.film-title').textContent;
-    screen.replaceChildren(youtube(link.dataset.youtube, title));
+    screen.replaceChildren(link.dataset.youtube ? youtube(link.dataset.youtube, title) : ownVideo(link.href, title));
     theatre.showModal();
   });
 });
