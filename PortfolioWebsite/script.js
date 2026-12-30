@@ -12,6 +12,25 @@ function youtube(id, title, start, end) {
   return frame;
 }
 
+// The section links stay on screen and underline the section being read.
+
+const nav = document.querySelector('.nav');
+const links = [...nav.querySelectorAll('.nav-links a')];
+const sections = links.map((link) => document.querySelector(link.hash));
+function followPage() {
+  nav.classList.toggle('scrolled', scrollY > 40);
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const reading = atEnd ? sections.length - 1
+    : sections.findLastIndex((section) => section.getBoundingClientRect().top < innerHeight * 0.35);
+  links.forEach((link, index) => {
+    if (index === reading) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll', followPage, { passive: true });
+addEventListener('resize', followPage);
+followPage();
+
 // Films: pointing at one, or reaching it with the keyboard, plays a short
 // silent preview, downloaded only at that moment. Films on YouTube play here in
 // a large player; the rest are links to Instagram.
