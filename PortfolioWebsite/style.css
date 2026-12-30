@@ -113,13 +113,13 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 #films .meta, .film-credit { color: #c9cffa; }
 #films .meta a { color: inherit; }
 
-/* Baby Boy fills its box like a streaming title. The poster keeps its own lettering
-   and the picture fades out above its "Full Movie" caption to make room for the text. */
+/* Baby Boy fills its box like a streaming title: a still from the film that fades into
+   the text, low enough to keep the box in his hands in view. */
 .feature { margin-top: 2.5rem; background: var(--ink); }
 .still { position: relative; display: block; }
 .still img { width: 100%; }
-.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.3) 62%, var(--ink) 73%); }
-.feature-text { position: relative; margin-top: -14.5%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
+.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 62%, rgb(11 16 69 / 0.35) 82%, var(--ink) 100%); }
+.feature-text { position: relative; margin-top: -2.5%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
 .feature-text a { pointer-events: auto; }
 .feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 .role { max-width: 42rem; color: var(--green); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
@@ -231,6 +231,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 @media (max-width: 560px) {
+    .still img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 28% 50%; }
     .facts .roles li { grid-template-columns: minmax(0, 1fr); padding-block: 0.5rem; }
     .badge { height: 2.25rem; }
     .badge svg { width: 2.25rem; padding: 0.55rem; }
