@@ -4,7 +4,7 @@ A running journal of code I've written since November 2020 — university course
 
 ## About me:
 Electrical & Electronics Engineering student at NTU, Singapore. 
-[LinkedIn](https://linkedin.com/in/ajay-vijay-anand-2734ab185) · [Portfolio site](https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/)
+[LinkedIn](https://linkedin.com/in/ajay-vijay-anand-2734ab185) · [Portfolio site](https://ajayvijayanand.github.io/)
 
 ---
 
@@ -18,7 +18,7 @@ These are the pieces I'd point someone to first:
 | [Excel Data Automation Tool](CodesForFun/Python/ExcelParse) | Automates Excel data quality workflows — flagging incomplete rows, generating live formulas, classifying entries, extracting embedded images | Python, openpyxl |
 | [Blackbody Radiation / Planck's Law Assignment](Notebooks/blackbody_radiation_plancks_law.ipynb) | Numerical modeling of solar blackbody radiation, Wien's law verification, and numerical integration for visible-band intensity | Python, SciPy, Matplotlib |
 | [TermComm](CodesForFun/Python/TermComm) | Terminal chat room and blog backed by MongoDB, with accounts, hashed passwords and admin and reader roles | Python, pymongo, MongoDB |
-| [Portfolio Website](PortfolioWebsite) | This personal site, built from scratch (HTML/CSS/JS) | HTML, CSS, JavaScript |
+| [Portfolio Website](https://github.com/AjayVijayanand/AjayVijayanand.github.io) | This personal site, built from scratch (HTML/CSS/JS) | HTML, CSS, JavaScript |
 
 ---
 
@@ -54,7 +54,7 @@ MyCodingJournal/
 ├── PythonCodesFromCaseStudy/         # Cambridge IGCSE past-paper solutions
 ├── AdventOfCode/                    # Advent of Code puzzle solutions
 ├── HackathonWebsite/                # Site built for iNTUition Hackathon 2021
-├── PortfolioWebsite/                # This personal portfolio site
+├── PortfolioWebsite/                # Forwards to my portfolio, now in its own repo
 └── Notebooks/                       # Standalone notebooks (blackbody radiation / Planck's law)
 ```
 
