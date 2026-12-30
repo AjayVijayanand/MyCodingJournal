@@ -15,7 +15,7 @@
     <a class="skip" href="#projects">Skip to projects</a>
 
     <nav class="site-nav" aria-label="Sections">
-        <div class="wrap">
+        <div class="wrap wide">
             <a class="nav-name" href="#top">Ajay Vijay Anand</a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -24,6 +24,7 @@
             <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#projects">Projects</a>
+                <a href="#films">Films</a>
                 <a href="#skills">Skills</a>
                 <a href="#education">Education</a>
                 <a href="#leadership">Leadership</a>
@@ -38,7 +39,6 @@
         <div class="wrap">
             <h1>Ajay Vijay Anand</h1>
             <p class="lede">Year 3 Electrical and Electronic Engineering student at NTU Singapore, building toward specialisations in Computing and Intelligent Systems and in Communication and Networks.</p>
-            <p class="status">Looking for a January to June 2027 internship in software, signal processing or networks.</p>
             <nav class="links" aria-label="Profiles">
                 <a href="https://github.com/AjayVijayanand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>GitHub</a>
                 <a href="https://linkedin.com/in/ajay-vijay-anand-2734ab185"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>LinkedIn</a>
@@ -91,17 +91,6 @@
                         <li>Extracts embedded images from spreadsheets, with a <a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/PDFParse">companion script</a> that does the same for PDFs.</li>
                     </ul>
                     <p class="tech">Python, openpyxl, PyMuPDF</p>
-                </li>
-                <li>
-                    <h3>JavaJam Coffee House web application <span class="badge">(in progress)</span></h3>
-                    <p class="context">NTU IE4727, AY2026/27, optional Case Study 3</p>
-                    <p>The course builds one coffee house website several times over, each time with a new technology. I completed the compulsory case studies, from plain HTML and CSS through to PHP, and then took on the optional third one: rebuilding the site in React.</p>
-                    <ul class="points">
-                        <li>A multi-page app with Home, Menu, Music and Jobs pages, built from reusable components.</li>
-                        <li>Controlled form inputs with client-side validation, including regex email checks and a separate error state for each field.</li>
-                        <li>Set up with Vite, with ESLint, bundler-based asset imports and version control configured along the way.</li>
-                    </ul>
-                    <p class="tech">React, Vite, JavaScript, CSS, ESLint</p>
                 </li>
                 <li>
                     <h3>Automatic volume-controlled audio amplifier</h3>
@@ -186,9 +175,9 @@
                     <p class="when">Aug 2024 to May 2028</p>
                     <div>
                         <h3>Nanyang Technological University</h3>
-                        <p>Bachelor of Engineering in Electrical and Electronic Engineering. CGPA 3.65 out of 5.00.</p>
+                        <p>Bachelor of Engineering in Electrical and Electronic Engineering. CGPA 3.66 out of 5.00.</p>
                         <p>Key modules: Computational Thinking and Programming in C, Data Structures and Algorithms, Signals and Systems, Analog Electronics, Introduction to Data Science and AI.</p>
-                        <p class="tech">In progress this semester: Digital Signal Processing, Communication Principles, Computer Communications</p>
+                        <p class="tech">Latest semester: Digital Signal Processing, Communication Principles, Computer Communications</p>
                     </div>
                 </li>
                 <li>
@@ -257,6 +246,55 @@
             <p class="more">Outside work and study: photography and videography, creative media and design, cricket, badminton, chess and carrom. I speak English and Tamil.</p>
         </section>
     </main>
+
+    <!-- Films: put a YouTube video ID in data-youtube to add a play button -->
+    <section id="films" class="band">
+        <div class="wrap wide">
+            <h2>Films</h2>
+            <p>A short film, and videos I shoot and edit for Garage@EEE. Each credit lists only what I did.</p>
+            <ul class="films">
+                <li class="film" data-youtube="R_5pw_DuFlo">
+                    <div class="film-frame">
+                        <img src="https://i.ytimg.com/vi/R_5pw_DuFlo/maxresdefault.jpg" width="1280" height="720" loading="lazy" alt="Thumbnail for the short film Baby Boy">
+                    </div>
+                    <h3>Baby Boy</h3>
+                    <p class="context">Cinematography. Short film, 2025</p>
+                    <p>A boy who spends his days alone sets out with a letter and a gift for his mother's birthday. Written, directed and edited by Adrin Manohar.</p>
+                </li>
+                <li class="film" data-youtube="">
+                    <div class="film-frame">
+                        <video muted loop playsinline preload="none" poster="films/escendo.jpg" data-src="films/escendo.mp4" aria-label="Close-up of an eye behind glasses, lit in blue and green"></video>
+                    </div>
+                    <h3>Escendo 2026 trailer</h3>
+                    <p class="context">Cinematography</p>
+                    <p>Event trailer for Garage@EEE's make-a-thon at NTU. Blue and green light, close-up lenses, and a countdown running on a real LCD.</p>
+                </li>
+                <li class="film" data-youtube="">
+                    <div class="film-frame">
+                        <video muted loop playsinline preload="none" poster="films/top10.jpg" data-src="films/top10.mp4" aria-label="A committee member with one foot on a wooden crate in an unfinished room, with her name and role on screen"></video>
+                    </div>
+                    <h3>Garage@EEE Top 10, 2025/26</h3>
+                    <p class="context">Cinematography, edit</p>
+                    <p>Meet the committee, one broken object at a time. The concept came from a teammate; I shot it and cut it.</p>
+                </li>
+                <li class="film" data-youtube="">
+                    <div class="film-frame">
+                        <video muted loop playsinline preload="none" poster="films/garagehighs.jpg" data-src="films/garagehighs.mp4" aria-label="Garage@EEE members cheering together in a group photo"></video>
+                    </div>
+                    <h3>GarageHighs 2025/26</h3>
+                    <p class="context">Edit</p>
+                    <p>A year of events in five minutes, cut from footage shot by the whole team.</p>
+                    <details>
+                        <summary>There is a typo in this one</summary>
+                        <p>The opening title says "Recap Highights". It went out to everyone, and nobody noticed until December 2026. Including me.</p>
+                        <p class="keyboard-hint">On a keyboard, try the Konami code to give this page the same treatment.</p>
+                    </details>
+                </li>
+            </ul>
+            <button id="films-pause" class="more-button" type="button" hidden>Pause previews</button>
+            <p class="more">My film credits are on <a href="https://www.imdb.com/name/nm17323222/">IMDb</a>.</p>
+        </div>
+    </section>
 
     <section id="gallery" class="band" hidden>
         <div class="wrap wide">
