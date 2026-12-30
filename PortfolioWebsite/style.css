@@ -113,20 +113,20 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 #films .meta, .film-credit { color: #c9cffa; }
 #films .meta a { color: inherit; }
 
-/* Baby Boy fills its box like a streaming title. The poster's own lettering is the
-   headline, and the picture fades out above its "Full Movie" caption to make room for the text. */
+/* Baby Boy fills its box like a streaming title. The poster keeps its own lettering
+   and the picture fades out above its "Full Movie" caption to make room for the text. */
 .feature { margin-top: 2.5rem; background: var(--ink); }
 .still { position: relative; display: block; }
 .still img { width: 100%; }
-.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.3) 62%, rgb(11 16 69 / 0.9) 73%, var(--ink) 80%); }
+.still::after { content: ''; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.3) 62%, var(--ink) 73%); }
 .feature-text { position: relative; margin-top: -14.5%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
 .feature-text a { pointer-events: auto; }
+.feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 .keep { white-space: nowrap; }
 .role { font-size: clamp(1.35rem, 2.1vw, 1.75rem); font-weight: 600; line-height: 1.25; }
 .story { max-width: 42rem; margin-top: 0.5rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.45; text-wrap: balance; }
 .feature .actions { margin-top: 1.5rem; }
 .feature .button svg { width: 1.1em; margin: -0.15em 0.4em 0 -0.35em; vertical-align: middle; fill: currentColor; }
-.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .group { margin: 4rem 0 1.25rem; }
 .group-note { margin: -0.75rem 0 1.25rem; color: #c9cffa; }
