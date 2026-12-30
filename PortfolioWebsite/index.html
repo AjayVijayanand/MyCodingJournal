@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ajay Vijay Anand: software, circuits and films</title>
     <meta name="description" content="Ajay Vijay Anand is an Electrical and Electronic Engineering student at NTU Singapore who writes software, builds hardware and shoots films.">
-    <meta name="theme-color" content="#00635d">
+    <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="Ajay Vijay Anand">
     <meta property="og:description" content="Software, circuits and films. EEE student at NTU Singapore.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/">
     <meta property="og:image" content="https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/share.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="kolam.svg" type="image/svg+xml">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body>
@@ -43,16 +43,10 @@
                 </div>
             </div>
 
-            <figure class="kolam">
-                <button type="button" id="kolam" aria-label="Draw the kolam again">
-                    <svg viewBox="-104 -14 208 208" aria-hidden="true" focusable="false">
-                        <path class="line" pathLength="1" d="M0 135 45 90 0 45-45 90 0 135V180L45 135V90H90L45 45H0V0L-45 45V90H-90L-45 135H0"/>
-                        <circle class="ring" pathLength="1" cy="90" r="11"/>
-                        <g class="dots"><circle cy="0" r="3.4"/><circle cx="-45" cy="45" r="3.4"/><circle cy="45" r="3.4"/><circle cx="45" cy="45" r="3.4"/><circle cx="-90" cy="90" r="3.4"/><circle cx="-45" cy="90" r="3.4"/><circle cy="90" r="3.4"/><circle cx="45" cy="90" r="3.4"/><circle cx="90" cy="90" r="3.4"/><circle cx="-45" cy="135" r="3.4"/><circle cy="135" r="3.4"/><circle cx="45" cy="135" r="3.4"/><circle cy="180" r="3.4"/></g>
-                    </svg>
-                </button>
-                <figcaption>A kolam, the dot-and-line art drawn outside Tamil homes, from <a href="https://github.com/AjayVijayanand/MyCodingJournal/blob/main/CodesForFun/Python/Turtles/K3.py">my Python code</a>. Press it to draw it again.</figcaption>
-            </figure>
+            <div class="portrait">
+                <canvas id="portrait" role="img" aria-label="Halftone portrait of Ajay with a camera resting on his shoulder"></canvas>
+                <noscript><img src="ajay.jpg" alt="Ajay with a camera resting on his shoulder"></noscript>
+            </div>
         </div>
     </header>
 
@@ -296,6 +290,14 @@
                     </a>
                 </li>
                 <li class="extra">
+                    <a class="film" href="https://www.youtube.com/watch?v=Bx8YbvXCJHg" data-youtube="Bx8YbvXCJHg" target="_blank" rel="noopener">
+                        <span class="frame"><img src="films/escendo-2025.jpg" width="960" height="540" alt="" loading="lazy"></span>
+                        <span class="film-title">Escendo 2025</span>
+                        <span class="film-credit">Edited, additional camera</span>
+                        <span class="film-where">Plays here</span>
+                    </a>
+                </li>
+                <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=pLwIFncCvdU" data-youtube="pLwIFncCvdU" target="_blank" rel="noopener" data-preview="films/makerspace-2025.mp4">
                         <span class="frame"><img src="films/makerspace-2025.jpg" width="960" height="540" alt="" loading="lazy"></span>
                         <span class="film-title">Makerspace Friendlies 2025</span>
@@ -304,7 +306,7 @@
                     </a>
                 </li>
                 </ul>
-                <button class="button quiet" type="button" id="more-films" hidden>Show all 17 films</button>
+                <button class="button quiet" type="button" id="more-films" hidden>Show all 18 films</button>
 
                 <h3 class="group">Made for phones</h3>
                 <ul class="film-grid tall">
@@ -511,6 +513,6 @@
     </dialog>
     <p id="toast" role="status"></p>
 
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>
