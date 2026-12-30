@@ -50,8 +50,13 @@ h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1
 h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 
 #projects, #photos { padding-block: clamp(4.5rem, 9vw, 8rem); }
-#photos { padding-top: 0; }
-.photos-banner { display: block; width: 100%; height: clamp(17rem, 38vw, 38rem); margin-bottom: clamp(3rem, 6vw, 5rem); object-fit: cover; object-position: 100% 60%; }
+#photos { scroll-margin-top: 3.4rem; padding-top: 0; }
+.photos-banner { position: relative; height: clamp(17rem, 38vw, 38rem); margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+.photos-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
+.photos-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, rgb(11 16 69 / 0.8), rgb(11 16 69 / 0) 45%); }
+/* The section's name, written on its picture */
+.on-picture { position: absolute; z-index: 1; inset-inline: 0; color: var(--paper); pointer-events: none; }
+.photos-banner .on-picture { bottom: clamp(1.25rem, 3vw, 2.75rem); }
 p { text-wrap: pretty; }
 .intro { max-width: 48rem; margin-top: 1rem; }
 .meta { color: var(--muted); font-size: 1rem; }
@@ -129,13 +134,15 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 /* Baby Boy opens the section and fills the screen like a streaming title: a still from
    the film, darkened behind the words. */
-.feature { position: relative; display: grid; align-items: end; height: calc(100svh - 3.4rem); min-height: 34rem; max-height: 68rem; margin-bottom: clamp(4rem, 8vw, 7rem); background: var(--ink); overflow: hidden; }
+.feature { position: relative; display: grid; align-items: end; height: calc(100svh - 3.4rem); min-height: 34rem; max-height: 68rem; background: var(--ink); overflow: hidden; }
 .still { position: absolute; inset: 0; }
 .still img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
-.still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.62) 72%, rgb(11 16 69 / 0.95) 94%), linear-gradient(to top right, rgb(11 16 69 / 0.6), rgb(11 16 69 / 0) 42%); }
+.still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.62) 72%, rgb(11 16 69 / 0.95) 94%), linear-gradient(to top right, rgb(11 16 69 / 0.6), rgb(11 16 69 / 0) 42%), linear-gradient(to bottom right, rgb(11 16 69 / 0.75), rgb(11 16 69 / 0) 32%); }
 .feature-text { position: relative; padding-bottom: clamp(2rem, 6vh, 4.5rem); pointer-events: none; }
 .feature-text a { pointer-events: auto; }
-.feature h2 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
+.feature .on-picture { top: clamp(1.25rem, 3vw, 2.75rem); }
+.feature + .wrap { padding-top: clamp(1.25rem, 3vw, 2.5rem); }
+.feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 /* One line each wherever the box is wide enough */
 .role, .story { text-wrap: balance; }
 .role { color: var(--green); font-size: clamp(1.2rem, 1.75vw, 1.5rem); font-weight: 600; line-height: 1.35; }
@@ -274,6 +281,12 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 @media (max-width: 560px) {
+    /* The whole shot, with the words below it */
+    .feature { display: block; height: auto; min-height: 0; }
+    .still { position: relative; display: block; }
+    .still img { height: auto; aspect-ratio: 4 / 3; object-position: 60% 50%; }
+    .still::after { inset: 0 0 -1px; background: linear-gradient(rgb(11 16 69 / 0) 60%, rgb(11 16 69 / 0.45) 84%, var(--ink) 99%), linear-gradient(to bottom right, rgb(11 16 69 / 0.75), rgb(11 16 69 / 0) 34%); }
+    .feature-text { margin-top: -3.5%; padding-bottom: 1.25rem; }
     .facts .roles li { grid-template-columns: minmax(0, 1fr); padding-block: 0.5rem; }
     .badge { height: 2.25rem; }
     .badge svg { width: 2.25rem; padding: 0.55rem; }
