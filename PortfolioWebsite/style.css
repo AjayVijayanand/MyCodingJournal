@@ -118,8 +118,7 @@ h1 { color: var(--blue); }
 .first .still img { object-position: 60% 40%; }
 .build { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); font-weight: 600; }
 .build img { width: 100%; aspect-ratio: 3 / 2; margin-bottom: 0.7rem; object-fit: cover; }
-.build-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; margin-block: 2rem 1rem; }
-.build-notes p { text-wrap: balance; }
+.build-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-block: 2rem 1rem; }
 .whole { white-space: nowrap; }
 
 .projects { margin-top: 3rem; }
@@ -273,6 +272,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 @media (max-width: 900px) {
     .on-picture p { max-width: 58vw; }
+    .build-notes { grid-template-columns: minmax(0, 1fr); }
     .hero-body, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
     .leadership dd { grid-column: auto; margin-top: 0; }
     h1 { font-size: min(10.4vw, 4.75rem); }
