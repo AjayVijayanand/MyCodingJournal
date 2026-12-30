@@ -71,10 +71,10 @@ const FAVOURITES = {
   'DSC09590.jpg': 'A brightly painted dragon sculpture',
   'ARV05478.jpg': 'A teal Formula 1 car blurred by speed',
   'DSC09156.jpg': 'Colourful fabric strung across a street of murals',
-  'DSC09403.jpg': 'The sun setting behind clouds over still water',
+  'ARV03339.jpg': 'The CN Tower and Toronto skyline at sunset',
   'DSC09540.jpg': 'A black and white cat asleep on a yellow ledge',
   'DSC09728.jpg': 'A waterfall running down a rock face in a forest',
-  'DSC09253.jpg': 'An elephant sculpture reflected in a pool',
+  'IMG_1906.jpg': 'A turquoise lake between mountains, with boulders on the shore',
   'ARV05768.jpg': 'A red and white Formula 1 car on the Singapore street circuit',
 };
 const GAP = 8;

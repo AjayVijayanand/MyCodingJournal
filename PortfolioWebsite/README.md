@@ -17,7 +17,7 @@ Live at <https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/>
 | `share.jpg` | Preview picture shown when the link is shared |
 | `gallery/` | Web-sized photos, thumbnails and the photo list for the Photos section |
 | `build_gallery.py` | Builds `gallery/` from the full-size photos in `gallery-originals/` |
-| `portrait.webp` | Blue and white cut-out of `ajay.jpg` for the opening |
+| `portrait.webp` | Blue and white cut-out portrait for the opening |
 | `ajay.jpg` | Portrait used in the About section |
 
 To view it locally, open `index.html` in a browser.
