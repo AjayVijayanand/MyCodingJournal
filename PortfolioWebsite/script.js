@@ -117,3 +117,99 @@ if (Array.isArray(window.GALLERY_PHOTOS)) {
     .then(show)
     .catch(() => show([]));
 }
+
+// Films.
+// Silent previews play while they are on screen. They stay as still pictures
+// for anyone who has asked their device for less motion. A film with a
+// data-youtube ID also gets a button that swaps the preview for the full video.
+
+const films = [...document.querySelectorAll('.film')];
+const pauseButton = document.getElementById('films-pause');
+let previewsPaused = false;
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const onScreen = new Set();
+  const update = (video) => {
+    if (onScreen.has(video) && !previewsPaused) {
+      if (!video.src) video.src = video.dataset.src;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+      update(entry.target);
+    });
+  }, { threshold: 0.4 });
+  const previews = films.map((film) => film.querySelector('video'));
+  previews.forEach((video) => observer.observe(video));
+
+  pauseButton.hidden = false;
+  pauseButton.addEventListener('click', () => {
+    previewsPaused = !previewsPaused;
+    pauseButton.textContent = previewsPaused ? 'Play previews' : 'Pause previews';
+    previews.forEach(update);
+  });
+}
+
+films.forEach((film) => {
+  const id = film.dataset.youtube;
+  if (!id) return;
+  const frame = film.querySelector('.film-frame');
+  const title = film.querySelector('h3').textContent;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'film-play';
+  button.textContent = 'Watch with sound';
+  button.setAttribute('aria-label', `Watch ${title} with sound`);
+  button.addEventListener('click', () => {
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
+    player.title = title;
+    player.allow = 'autoplay; encrypted-media; fullscreen';
+    player.allowFullscreen = true;
+    frame.querySelector('video').pause();
+    frame.classList.add('playing');
+    frame.replaceChildren(player);
+    player.focus();
+  });
+  frame.append(button);
+});
+
+// Up Up Down Down Left Right Left Right B A drops every letter L from the page,
+// in honour of "Recap Highights". The same code again puts them back.
+
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft',
+  'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+let konamiStep = 0;
+let missingLs = null;   // the original text while the Ls are gone
+
+function toggleLs() {
+  if (missingLs) {
+    missingLs.forEach((text, node) => { node.data = text; });
+    missingLs = null;
+    return;
+  }
+  missingLs = new Map();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest('script') || !/l/i.test(node.data)) continue;
+    missingLs.set(node, node.data);
+    node.data = node.data.replace(/l/gi, '');
+  }
+}
+
+document.addEventListener('keydown', (event) => {
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (key === KONAMI[konamiStep]) konamiStep += 1;
+  else if (key === 'ArrowUp') konamiStep = konamiStep === 2 ? 2 : 1;
+  else konamiStep = 0;
+  if (konamiStep === KONAMI.length) {
+    konamiStep = 0;
+    toggleLs();
+  }
+});
