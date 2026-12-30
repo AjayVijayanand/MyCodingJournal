@@ -165,7 +165,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .frame { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .tall .frame { aspect-ratio: 9 / 16; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.film-title { display: block; margin-top: 0.7rem; font-weight: 600; line-height: 1.25; }
+.film-title { display: block; margin-top: 0.7rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .film:hover .film-title { text-decoration: underline; }
 .film-credit { display: block; font-size: 1rem; }
 /* Corner badge: a triangle plays here, an arrow leaves for Instagram. The word slides out when pointed at. */
