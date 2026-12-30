@@ -50,7 +50,8 @@ h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1
 h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 
 #projects, #photos { padding-block: clamp(4.5rem, 9vw, 8rem); }
-#photos { scroll-margin-top: 3.4rem; padding-top: 0; }
+#projects, #films, #photos { scroll-margin-top: 3.4rem; }
+#projects, #photos { padding-top: 0; }
 .photos-banner { position: relative; height: clamp(17rem, 38vw, 38rem); margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
 .photos-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 60%; }
 .photos-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top right, rgb(11 16 69 / 0.85), rgb(11 16 69 / 0) 50%), linear-gradient(to top, rgb(11 16 69 / 0.65), rgb(11 16 69 / 0) 40%); }
@@ -74,9 +75,9 @@ p { text-wrap: pretty; }
 .button:hover { background: var(--purple); border-color: var(--purple); }
 .button.quiet { background: none; border-color: currentColor; color: var(--blue); }
 .button.quiet:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
-#films .button { background: var(--green); border-color: var(--green); color: var(--ink); }
-#films .button.quiet { background: none; border-color: currentColor; color: var(--paper); }
-#films .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.feature .button, #films .button { background: var(--green); border-color: var(--green); color: var(--ink); }
+.feature .button.quiet, #films .button.quiet { background: none; border-color: currentColor; color: var(--paper); }
+.feature .button:hover, #films .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
 /* Opening */
 
@@ -89,7 +90,7 @@ p { text-wrap: pretty; }
 .nav { overflow: hidden; }
 .nav .wrap, .hero-body { position: relative; }
 h1 { color: var(--blue); }
-#films a:not(.button) { color: inherit; }
+#films a:not(.button), .feature a:not(.button) { color: inherit; }
 /* Clear over the opening, then a white bar with the green behind the links */
 .nav { position: fixed; inset: 0 0 auto; z-index: 3; transition: background-color 0.2s, box-shadow 0.2s; }
 .nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 2rem; padding-block: 1.5rem; transition: padding 0.2s; }
@@ -113,11 +114,13 @@ h1 { color: var(--blue); }
 
 /* Projects */
 
-.lead-project { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.5rem; background: var(--mist); }
-.lead-project img { width: 100%; height: 100%; object-fit: cover; }
-.lead-project > div { padding: clamp(1.5rem, 4vw, 3.5rem); }
-.lead-project h3 { font-size: clamp(1.75rem, 2.8vw, 2.4rem); }
-.lead-project p { margin-top: 1rem; }
+
+.first .still img { object-position: 60% 40%; }
+.build { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); font-weight: 600; }
+.build img { width: 100%; aspect-ratio: 3 / 2; margin-bottom: 0.7rem; object-fit: cover; }
+.build-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; margin-block: 2rem 1rem; }
+.build-notes p { text-wrap: balance; }
+.whole { white-space: nowrap; }
 
 .projects { margin-top: 3rem; }
 .projects > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0.5rem 3rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
@@ -129,12 +132,12 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 /* Films */
 
-#films { scroll-margin-top: 3.4rem; padding-bottom: clamp(4.5rem, 9vw, 8rem); background: var(--blue); color: var(--paper); }
+#films { padding-bottom: clamp(4.5rem, 9vw, 8rem); background: var(--blue); color: var(--paper); }
 .film-credit { color: #c9cffa; }
 
-/* Baby Boy opens the section and fills the screen like a streaming title: a still from
-   the film, darkened behind the words. */
-.feature { position: relative; display: grid; align-items: end; height: calc(100svh - 3.4rem); min-height: 34rem; max-height: 68rem; background: var(--ink); overflow: hidden; }
+/* FIRST and Baby Boy open their sections and fill the screen like a streaming title: a
+   still, darkened behind the words. */
+.feature { position: relative; display: grid; align-items: end; height: calc(100svh - 3.4rem); min-height: 34rem; max-height: 68rem; background: var(--ink); color: var(--paper); overflow: hidden; }
 .still { position: absolute; inset: 0; }
 .still img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
 .still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.62) 72%, rgb(11 16 69 / 0.95) 94%), linear-gradient(to top right, rgb(11 16 69 / 0.6), rgb(11 16 69 / 0) 42%), linear-gradient(to bottom right, rgb(11 16 69 / 0.75), rgb(11 16 69 / 0) 32%); }
@@ -270,7 +273,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 @media (max-width: 900px) {
     .on-picture p { max-width: 58vw; }
-    .hero-body, .lead-project, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
+    .hero-body, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
     .leadership dd { grid-column: auto; margin-top: 0; }
     h1 { font-size: min(10.4vw, 4.75rem); }
     .hero-text { padding-block: 1.5rem 0; }
@@ -282,6 +285,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 @media (max-width: 560px) {
+    .build, .build-notes { grid-template-columns: minmax(0, 1fr); }
     .photos-banner { height: 20rem; }
     .on-picture p { max-width: 14rem; font-size: 1.05rem; line-height: 1.35; }
     .feature .on-picture p { max-width: 10.5rem; }
