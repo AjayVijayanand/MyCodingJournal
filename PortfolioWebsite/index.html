@@ -15,28 +15,30 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=25">
 </head>
 
 <body>
     <a class="skip" href="#projects">Skip to projects</a>
 
-    <header class="hero" id="top">
-        <nav class="nav wrap" aria-label="Sections">
-            <a class="nav-name" href="#top">Ajay Vijay Anand</a>
-            <div class="nav-links">
-                <a href="#projects">Projects</a>
-                <a href="#films">Films</a>
-                <a href="#photos">Photos</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </nav>
+    <nav class="nav" aria-label="Sections">
+        <div class="wrap">
+        <a class="nav-name" href="#top">Ajay Vijay Anand</a>
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#films">Films</a>
+            <a href="#photos">Photos</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        </div>
+    </nav>
 
+    <header class="hero" id="top">
         <div class="hero-body wrap">
             <div class="hero-text">
-                <h1>I write software, build circuits and shoot films.</h1>
-                <p>I'm Ajay, a third-year Electrical and Electronic Engineering student at NTU Singapore. I like making tools that save people time, and videos that bring events to life.</p>
+                <h1><span>Coder at&nbsp;heart.</span> <span>Camera in&nbsp;hand.</span></h1>
+                <p>I’m Ajay, a third-year Electrical and Electronic Engineering student at NTU Singapore. I&nbsp;write software, build circuits and shoot films.</p>
                 <div class="actions">
                     <a class="button" href="#projects">See projects</a>
                     <a class="button quiet" href="#films">Watch films</a>
@@ -44,8 +46,7 @@
             </div>
 
             <div class="portrait">
-                <canvas id="portrait" role="img" aria-label="Halftone portrait of Ajay with a camera resting on his shoulder"></canvas>
-                <noscript><img src="ajay.jpg" alt="Ajay with a camera resting on his shoulder"></noscript>
+                <img id="portrait" src="portrait.webp" width="1260" height="1560" alt="Ajay looking out of a window with his camera in hand, tinted blue and white">
             </div>
         </div>
     </header>
@@ -55,9 +56,9 @@
             <h2>Projects</h2>
 
             <article class="lead-project">
-                <img src="films/dip-short.jpg" width="960" height="540" alt="A 3D printer's print head at work, lit in blue">
+                <img src="films/dip-short.jpg" width="960" height="540" alt="A 3D printer’s print head at work, lit in blue">
                 <div>
-                    <h3>FIRST: indoor tracking for firefighters</h3>
+                    <h3>FIRST: Indoor tracking for firefighters</h3>
                     <p>A system that shows a commander where each firefighter is inside a building. I wrote the C++ firmware that lets ESP32 boards measure the distance between them with ultra-wideband radio, and a routine that lets the fixed anchors work out their own positions.</p>
                     <p>I also tracked down the start-up and receiver bugs, 3D-printed five enclosures and co-produced the demo video.</p>
                     <p class="meta">Seven-person team, NTU Design and Innovation Project, 2026. C++, ESP32, Qorvo DWM3000</p>
@@ -68,7 +69,7 @@
                 <li>
                     <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/ExcelParse">Excel data-quality checker</a></h3>
                     <div>
-                        <p>Checks a whole batch of workbooks in one run and marks every problem inside the files. Built and shipped in a day for a family member's small business.</p>
+                        <p>Checks a whole batch of workbooks in one run and marks every problem inside the files. Built and shipped in a day for a family member’s small business.</p>
                         <details>
                             <summary>How it works</summary>
                             <ul>
@@ -83,12 +84,12 @@
                 <li>
                     <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/UniDays/IntroductionToDataScienceAndArtificialIntelligence/MiniProject_TopSongs">Song popularity classifier</a></h3>
                     <div>
-                        <p>Can a song's sound predict its streams? Mostly not: our best models reached 43% against 33% for guessing, which suggests popularity depends on things outside the audio.</p>
+                        <p>Can a song’s sound predict its streams? Mostly not: our best models reached 43% against 33% for guessing, which suggests popularity depends on things outside the audio.</p>
                         <details>
                             <summary>How we tested it</summary>
                             <ul>
                                 <li>Used about 950 of the most-streamed Spotify songs of 2023 and six audio features.</li>
-                                <li>Compared K-nearest neighbours, a random forest tuned with five-fold cross-validation, and a soft-voting ensemble of the two.</li>
+                                <li>Compared k-nearest neighbours, a random forest tuned with five-fold cross-validation, and a soft-voting ensemble of the two.</li>
                                 <li>Checked which features each model relied on with permutation importance.</li>
                             </ul>
                         </details>
@@ -119,7 +120,7 @@
                             <ul>
                                 <li>An op-amp preamplifier that boosts the microphone and filters high-frequency noise.</li>
                                 <li>A row of LEDs that shows the signal level using diode thresholds.</li>
-                                <li>An emitter-follower that supplies the current a low-impedance earpiece needs.</li>
+                                <li>An emitter follower that supplies the current a low-impedance earpiece needs.</li>
                             </ul>
                         </details>
                         <p class="meta">NTU EE2102. Op-amps, BJTs, LTspice</p>
@@ -135,7 +136,7 @@
                 <li>
                     <h3><a href="https://github.com/AjayVijayanand/MyCodingJournal">MyCodingJournal</a></h3>
                     <div>
-                        <p>Everything I've written for practice or for fun since 2020, including three cricket simulators, kolam drawings, and data structures in Java.</p>
+                        <p>Everything I’ve written for practice or for fun since 2020, including three cricket simulators, kolam drawings, and data structures in Java.</p>
                         <p class="meta">Python, C, Java, JavaScript</p>
                     </div>
                 </li>
@@ -145,26 +146,25 @@
         <section id="films">
             <div class="wrap">
                 <h2>Films</h2>
-                <p class="intro">I shoot and edit for Garage@EEE, NTU's student makerspace, and for myself.</p>
+                <p class="intro">I shoot and edit for Garage@EEE, NTU’s student makerspace, and for myself.</p>
 
                 <article class="feature">
-                    <h3>Baby Boy</h3>
                     <a class="still" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">
-                        <img src="films/baby-boy.jpg" width="1280" height="720" alt="Baby Boy film poster: a boy in a white shirt sitting alone on a park bench">
+                        <img src="films/baby-boy.jpg" width="1920" height="798" alt="A still from Baby Boy: the boy leans over a desk, writing with a white pen">
                     </a>
                     <div class="feature-text">
-                        <p class="role">I was the cinematographer.</p>
-                        <p class="story">A boy who spends his days alone sets out with a letter for his mother's birthday.</p>
-                        <p class="made-by">Written, directed and edited by Adrin Manohar.</p>
+                        <h3>Baby Boy</h3>
+                        <p class="role">I was the cinematographer on a short film written, directed and edited by <a href="https://adrinmanohar.com/">Adrin&nbsp;Manohar</a>.</p>
+                        <p class="story">A boy who spends his days alone sets out with a letter for his mother’s birthday.</p>
                         <div class="actions">
-                            <a class="button" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">Play the film</a>
+                            <a class="button" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play</a>
                             <a class="button quiet" href="https://www.imdb.com/name/nm17323222/">See my IMDb page</a>
                         </div>
                     </div>
                 </article>
 
                 <h3 class="group">Garage@EEE</h3>
-                <p class="group-note">"Additional camera" means others filmed with me.</p>
+                <p class="group-note">“Additional camera” means others filmed with me.</p>
                 <ul class="film-grid" id="garage-films">
                 <li>
                     <a class="film" href="https://www.youtube.com/watch?v=HDtD8xRlmwU" data-youtube="HDtD8xRlmwU" target="_blank" rel="noopener" data-preview="films/garagehighs-2526.mp4">
@@ -219,7 +219,7 @@
                     <a class="film" href="https://www.instagram.com/reel/Dcu-kOOSCQv/" target="_blank" rel="noopener" data-preview="films/top10-2627.mp4">
                         <span class="frame"><img src="films/top10-2627.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11h-3V10.2L7.1 19 5 16.9 13.8 8H8z"/></svg><span>Instagram</span></span></span>
                         <span class="film-title">Garage@EEE 2026/27: Top 10</span>
-                        <span class="film-credit">Additional camera and editing</span>
+                        <span class="film-credit">Edited, additional camera</span>
                     </a>
                 </li>
                 <li class="extra">
@@ -260,7 +260,7 @@
                 <li class="extra">
                     <a class="film" href="https://www.youtube.com/watch?v=VHP65hTBjVo" data-youtube="VHP65hTBjVo" target="_blank" rel="noopener" data-preview="films/geeenius.mp4">
                         <span class="frame"><img src="films/geeenius.jpg" width="960" height="540" alt="" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Play</span></span></span>
-                        <span class="film-title">GEEENIUS 2025: Highlights</span>
+                        <span class="film-title">GEEENius 2025: Highlights</span>
                         <span class="film-credit">Edited, additional camera</span>
                     </a>
                 </li>
@@ -361,12 +361,14 @@
             </div>
         </section>
 
-        <section id="photos" class="wrap">
+        <section id="photos">
+            <img class="photos-banner" src="photos-banner.jpg?v=25" width="2400" height="1079" loading="lazy" alt="Ajay photographing a snow-streaked mountain in Canada">
+            <div class="wrap">
             <h2>Photos</h2>
-            <p class="intro">Race cars, street corners and whatever the light is doing, mostly around Singapore.</p>
+            <p class="intro">Race cars, street corners, mountains and city lights, from Singapore to Canada.</p>
             <div id="gallery" class="gallery"></div>
             <button class="button outline" type="button" id="more-photos" hidden>Show all photos</button>
-
+            </div>
         </section>
 
         <section class="instagram" aria-labelledby="instagram-name">
@@ -375,11 +377,11 @@
                 <p>New photos and montages land on my Instagram first: race nights, long trips and whatever I had a camera out for.</p>
             </div>
             <a class="strip" href="https://www.instagram.com/sleepykamkoala/" aria-label="See my latest posts on Instagram">
-                <span><img src="instagram/1.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/1-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/2.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/2-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/3.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/3-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/4.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/4-dots.png" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/5.jpg" width="560" height="700" alt="" loading="lazy"><img class="dots" src="instagram/5-dots.png" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/1.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/1-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/2.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/2-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/3.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/3-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/4.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/4-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/5.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/5-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
             </a>
         </section>
 
@@ -387,32 +389,67 @@
             <div class="wrap">
                 <h2>About</h2>
                 <div class="bio">
-                    <img src="ajay.jpg" width="1280" height="720" loading="lazy" alt="Ajay on the Singapore waterfront with a camera resting on his shoulder">
+                    <img src="ajay.jpg" width="1600" height="1066" loading="lazy" alt="Ajay smiling in front of snow-capped mountains in Canada">
                     <div>
-                        <p>I'm a coder at heart. What I enjoy most is using technology to help people: automating a tedious workflow, or building a tool that gives someone their afternoon back.</p>
-                        <p>Engineering taught me how systems work underneath, from op-amps to microcontrollers. Photography and film taught me to notice things, and to finish what I start.</p>
-                        <p>Away from both, you'll find me playing cricket, badminton, chess or carrom, or following Formula 1. I speak English and Tamil.</p>
+                        <p>What I enjoy most is using technology to help people: automating a tedious workflow, or building a tool that gives someone their afternoon back.</p>
+                        <p>Engineering taught me how systems work underneath, from op-amps to microcontrollers. Photography and film taught me to notice things and to finish what I start.</p>
+                        <p>Away from both, you’ll find me playing cricket, badminton, chess or carrom, or following Formula 1. I speak English and Tamil.</p>
                     </div>
                 </div>
 
                 <div class="facts">
-                    <section aria-labelledby="experience">
-                        <h3 id="experience">Experience</h3>
+                    <section class="leadership" aria-labelledby="leadership">
+                        <h3 id="leadership">Leadership and service</h3>
                         <dl>
                             <div>
-                                <dt>Garage@EEE, branding and marketing</dt>
-                                <dd class="when">2024 to now</dd>
-                                <dd>Vice President of Branding and Marketing for IdeasJam 2027, Escendo 2026 and Makerspace Friendlies 2026. For Escendo, a four-day make-a-thon, I managed seven committee members. I joined the main committee in May 2025 and have run a photo and video workshop for 30 people.</dd>
+                                <dt>Garage@EEE, NTU <span class="when">2024 to now</span></dt>
+                                <dd>
+                                    <ul class="roles">
+                                        <li><strong>Main Committee, Branding and Marketing</strong> <span>2025 to now</span></li>
+                                        <li><strong>Sub Committee, Branding and Marketing</strong> <span>2024 to 2025</span></li>
+                                    </ul>
+                                </dd>
                             </div>
                             <div>
-                                <dt>National Service, Singapore Armed Forces</dt>
-                                <dd class="when">2022 to 2024</dd>
-                                <dd>Infantry-trained security trooper. Rated Outstanding for performance and conduct, with the Marksmanship Award.</dd>
+                                <dt>Garage@EEE event committees <span class="when">2025 to 2027</span></dt>
+                                <dd>
+                                    <ul class="roles">
+                                        <li><strong>Vice President, Branding and Marketing</strong> <span>IdeasJam 2027<br>Escendo 2026<br>Makerspace Friendlies 2026</span></li>
+                                        <li><strong>Sub Committee, Branding and Marketing</strong> <span>IdeasJam 2026</span></li>
+                                        <li><strong>Sub Committee, Publicity and Publications</strong> <span>Escendo 2025<br>IdeasJam 2025<br>Makerspace Friendlies 2025</span></li>
+                                    </ul>
+                                </dd>
                             </div>
                             <div>
-                                <dt>Student Council, Global Indian International School</dt>
-                                <dd class="when">2018 to 2022</dd>
-                                <dd>Rose from Prefect to Head of Media and Digital Communications, leading photography, design and audio-visual support for school events. Also Design Head for TEDxGIISSMARTCampus 2021.</dd>
+                                <dt>Garage@EEE workshops <span class="when">Teaching and facilitation team, 2025 to now</span></dt>
+                                <dd>
+                                    <ul class="roles">
+                                        <li><strong>Visual Foundations, 2026/27</strong> <span>Part One: Camera Basics<br>Part Two: Video Editing Basics</span></li>
+                                        <li><strong>Photography and videography, 2025/26</strong> <span>Basic Photography<br>Basic Videography<br>Advanced Videography</span></li>
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>National Service, Singapore Armed Forces <span class="when">2022 to 2024</span></dt>
+                                <dd>
+                                    <ul class="roles">
+                                        <li><strong>Infantry-trained security trooper</strong> <span>Rated Outstanding<br>Marksmanship Award</span></li>
+                                    </ul>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Global Indian International School <span class="when">2018 to 2022</span></dt>
+                                <dd>
+                                    <ul class="roles">
+                                        <li><strong>Head of Media and Digital Communications</strong> <span>Student Council, 2021/22</span></li>
+                                        <li><strong>Deputy Head of Media and Digital Communications</strong> <span>Student Council, 2020/21</span></li>
+                                        <li><strong>Prefect of Media and Digital Communications</strong> <span>Student Council, 2018/19 and 2019/20</span></li>
+                                        <li><strong>Director of Design and Development</strong> <span>Sustainability Talks @ GIIS</span></li>
+                                        <li><strong>Design Head</strong> <span>TEDxGIISSMARTCampus 2021<br>Creator’s Club<br>Astronomy Club</span></li>
+                                        <li><strong>Co-Design Head</strong> <span>Tech Club</span></li>
+                                        <li><strong>Technical Affairs</strong> <span>GIIS Band</span></li>
+                                    </ul>
+                                </dd>
                             </div>
                         </dl>
                     </section>
@@ -452,7 +489,7 @@
                         <h3 id="awards">Awards and certificates</h3>
                         <ul>
                             <li>GIIS Hackathon 2019: second place</li>
-                            <li>International Informatics Olympiad: first in class, 2018</li>
+                            <li>International Informatics Olympiad 2018: first in class</li>
                             <li>iNTUition Hackathon 2021: <a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/HackathonWebsite">see our website</a></li>
                             <li>Codecademy: Computer Science career path, natural language processing, software design principles</li>
                             <li>Grade 2 Piano</li>
@@ -495,6 +532,6 @@
         <div class="viewer-bar"><button type="button" data-again hidden>Go again</button><button type="button" data-close>Close</button></div>
     </dialog>
 
-    <script src="script.js?v=10"></script>
+    <script src="script.js?v=25"></script>
 </body>
 </html>
