@@ -116,10 +116,11 @@ h1 { color: var(--blue); }
 
 
 .first .still img { object-position: 60% 40%; }
+.first .still video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s; }
+.first .still video.playing { opacity: 1; }
 .build { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: clamp(2rem, 4vw, 3rem); font-weight: 600; }
 .build img { width: 100%; aspect-ratio: 3 / 2; margin-bottom: 0.7rem; object-fit: cover; }
-.build-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; margin-block: 2rem 1rem; }
-.build-notes p { text-wrap: balance; }
+.build-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-block: 2rem 1rem; }
 .whole { white-space: nowrap; }
 
 .projects { margin-top: 3rem; }
@@ -142,7 +143,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .still img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
 .still::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 16 69 / 0) 48%, rgb(11 16 69 / 0.62) 72%, rgb(11 16 69 / 0.95) 94%), linear-gradient(to top right, rgb(11 16 69 / 0.6), rgb(11 16 69 / 0) 42%), linear-gradient(to bottom right, rgb(11 16 69 / 0.75), rgb(11 16 69 / 0) 32%); }
 .feature-text { position: relative; padding-bottom: clamp(2rem, 6vh, 4.5rem); pointer-events: none; }
-.feature-text a { pointer-events: auto; }
+.feature-text a, .feature-text button { pointer-events: auto; }
 .feature .on-picture { top: clamp(1.25rem, 3vw, 2.75rem); }
 .feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
 /* One line each wherever the box is wide enough */
@@ -164,7 +165,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .frame { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .tall .frame { aspect-ratio: 9 / 16; }
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.film-title { display: block; margin-top: 0.7rem; font-weight: 600; line-height: 1.25; }
+.film-title { display: block; margin-top: 0.7rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .film:hover .film-title { text-decoration: underline; }
 .film-credit { display: block; font-size: 1rem; }
 /* Corner badge: a triangle plays here, an arrow leaves for Instagram. The word slides out when pointed at. */
@@ -273,6 +274,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 @media (max-width: 900px) {
     .on-picture p { max-width: 58vw; }
+    .build-notes { grid-template-columns: minmax(0, 1fr); }
     .hero-body, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
     .leadership dd { grid-column: auto; margin-top: 0; }
     h1 { font-size: min(10.4vw, 4.75rem); }

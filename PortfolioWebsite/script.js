@@ -49,6 +49,34 @@ document.querySelectorAll('[data-youtube]').forEach((link) => {
   });
 });
 
+// Footage from the FIRST teaser plays silently behind its title while it is on
+// screen. It is downloaded only when it comes near, and never for people who ask
+// for less motion or less data; they keep the still.
+const loop = document.querySelector('[data-loop]');
+const pauseLoop = document.getElementById('pause-loop');
+if (!calm && !navigator.connection?.saveData) {
+  let wanted = true;
+  let onScreen = false;
+  const update = () => {
+    if (wanted && onScreen) loop.play().catch(() => {});
+    else loop.pause();
+    pauseLoop.textContent = wanted ? 'Pause' : 'Play';
+  };
+  loop.muted = true;
+  loop.addEventListener('playing', () => {
+    loop.classList.add('playing');
+    pauseLoop.hidden = false;
+  });
+  pauseLoop.addEventListener('click', () => { wanted = !wanted; update(); });
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !loop.src) loop.src = loop.dataset.loop;
+  }, { rootMargin: '400px' }).observe(loop);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    update();
+  }, { threshold: 0.25 }).observe(loop);
+}
+
 document.querySelectorAll('.film').forEach((film) => {
   let video = null;
   const start = () => {
