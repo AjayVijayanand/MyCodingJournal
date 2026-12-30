@@ -122,8 +122,10 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .feature-text { position: relative; margin-top: -9%; padding: 0 clamp(1.25rem, 3.6vw, 3rem) clamp(1.25rem, 3.6vw, 3rem); pointer-events: none; }
 .feature-text a { pointer-events: auto; }
 .feature h3 { margin: 0 0 0.18em -0.05em; font-size: clamp(3.25rem, 7.4vw, 6.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.045em; }
-.role { max-width: 42rem; color: var(--green); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 600; line-height: 1.35; text-wrap: balance; }
-.story { max-width: 42rem; margin-top: 0.5rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.45; text-wrap: balance; }
+/* One line each wherever the box is wide enough */
+.role, .story { text-wrap: balance; }
+.role { color: var(--green); font-size: clamp(1.2rem, 1.75vw, 1.5rem); font-weight: 600; line-height: 1.35; }
+.story { margin-top: 0.4rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.45; }
 .feature .actions { margin-top: 1.5rem; }
 .feature .button svg { width: 1.1em; margin: -0.15em 0.4em 0 -0.35em; vertical-align: middle; fill: currentColor; }
 
