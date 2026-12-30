@@ -6,7 +6,8 @@ Put original photos in gallery-originals/ (which is not uploaded), then run:
 
 For every original this writes a web-sized copy to gallery/, a small thumbnail
 to gallery/thumbs/ and an entry in gallery/photos.json, which the page reads.
-Copies of photos that are no longer in gallery-originals/ are removed.
+Photos already in gallery/ stay there even if their original is missing. To take
+out the ones that are no longer in gallery-originals/, add --remove.
 Camera metadata, including location, is not carried over.
 
 Needs Pillow:  pip install Pillow
@@ -36,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=os.path.dirname(os.path.abspath(__file__)))
     parser.add_argument("--seconds", type=float, default=0, help="stop after this long and finish on the next run")
+    parser.add_argument("--remove", action="store_true", help="delete gallery photos whose original has gone")
     args = parser.parse_args()
 
     source = os.path.join(args.root, "gallery-originals")
@@ -46,11 +48,14 @@ def main():
     originals = sorted(f for f in os.listdir(source) if f.lower().endswith(EXTENSIONS))
     wanted = {os.path.splitext(f)[0] + ".jpg" for f in originals}
 
-    # Remove copies whose original has gone
-    for folder in (out, thumbs):
+    # Copies whose original has gone are kept unless --remove was given
+    for folder in (thumbs, out):
         for f in os.listdir(folder):
             if f.lower().endswith(".jpg") and f not in wanted:
-                os.remove(os.path.join(folder, f))
+                if args.remove:
+                    os.remove(os.path.join(folder, f))
+                elif folder == out:
+                    wanted.add(f)
 
     started = time.time()
     made = 0

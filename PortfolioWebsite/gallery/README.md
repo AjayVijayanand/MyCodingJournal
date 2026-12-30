@@ -1,13 +1,16 @@
 # Gallery photos
 
-The photos shown in the Gallery section of the portfolio site. This folder is
+The photos shown in the Photos section of the portfolio site. This folder is
 generated, so don't edit it by hand.
 
 ## Adding or removing photos
 
 1. Put the full-size photos in `../gallery-originals/` (that folder stays on
-   my computer and is not uploaded). Delete a photo from there to remove it.
-2. Run `python3 build_gallery.py` in the `PortfolioWebsite` folder.
+   my computer and is not uploaded).
+2. Run `python3 build_gallery.py` in the `PortfolioWebsite` folder. Photos
+   already here are kept. To remove photos, delete them from
+   `../gallery-originals/` and add `--remove`: that takes out every photo with no
+   original in that folder.
 3. Commit and push.
 
 The script makes a web-sized copy of each photo here, a small thumbnail in

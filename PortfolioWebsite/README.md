@@ -9,7 +9,7 @@ Live at <https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/>
 | --- | --- |
 | `index.html` | All the page content: projects, films, photos, about and contact |
 | `style.css` | Layout, and a white, blue, purple and Brawn GP green palette |
-| `script.js` | Film previews and player, photo viewer, and a hidden Formula 1 game |
+| `script.js` | The nav bar that follows the page, film previews and player, photo viewer, and a hidden Formula 1 game |
 | `films/` | Short silent previews and still images for the Films section |
 | `instagram/` | Five photos and their blue and white versions for the Instagram band |
 | `fonts/` | Anek Latin, self-hosted, with its licence |
@@ -17,6 +17,7 @@ Live at <https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/>
 | `share.jpg` | Preview picture shown when the link is shared |
 | `gallery/` | Web-sized photos, thumbnails and the photo list for the Photos section |
 | `build_gallery.py` | Builds `gallery/` from the full-size photos in `gallery-originals/` |
+| `photos-banner.webp` | Wide photo that opens the Photos section |
 | `portrait.webp` | Blue and white cut-out portrait for the opening |
 | `ajay.jpg` | Portrait used in the About section |
 

@@ -67,8 +67,8 @@ p { text-wrap: pretty; }
     text-decoration: none;
 }
 .button:hover { background: var(--purple); border-color: var(--purple); }
-.button.quiet, .button.outline { background: none; border-color: currentColor; color: var(--blue); }
-.button.quiet:hover, .button.outline:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.button.quiet { background: none; border-color: currentColor; color: var(--blue); }
+.button.quiet:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 #films .button { background: var(--green); border-color: var(--green); color: var(--ink); }
 #films .button.quiet { background: none; border-color: currentColor; color: var(--paper); }
 #films .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
@@ -84,15 +84,14 @@ p { text-wrap: pretty; }
 .nav { overflow: hidden; }
 .nav .wrap, .hero-body { position: relative; }
 h1 { color: var(--blue); }
-.hero a:not(.button), #films a:not(.button) { color: inherit; }
-/* Clear over the opening, then a white bar that follows the page down */
+#films a:not(.button) { color: inherit; }
+/* Clear over the opening, then a white bar with the green behind the links */
 .nav { position: fixed; inset: 0 0 auto; z-index: 3; transition: background-color 0.2s, box-shadow 0.2s; }
 .nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 2rem; padding-block: 1.5rem; transition: padding 0.2s; }
 .nav.scrolled { background: var(--paper); box-shadow: 0 1px 0 var(--line); }
 .nav.scrolled .wrap { padding-block: 0.8rem 0.7rem; }
-.nav a { color: inherit; }
+.nav a { color: inherit; text-decoration: none; }
 .nav [aria-current] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
-.nav a { text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
 .nav-name { font-weight: 700; font-size: 1.2rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 500; }
@@ -102,8 +101,7 @@ h1 { color: var(--blue); }
 .hero-text p { max-width: 34rem; text-wrap: balance; margin-top: 1.5rem; font-size: 1.25rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
-/* The portrait is cropped at his shoulder, so it sits against the edge of the window. */
-/* The green slab runs to the right and top edges of the window; the portrait stands on the bottom edge */
+/* The portrait is cropped at the shoulder, so it sits against the edge of the window */
 .portrait { position: relative; }
 .portrait img { position: relative; width: min(100%, 36rem); margin-left: auto; margin-right: calc((var(--page) - 100vw) / 2); touch-action: manipulation; }
 
@@ -126,8 +124,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 /* Films */
 
 #films { padding-block: clamp(4.5rem, 9vw, 8rem); background: var(--blue); color: var(--paper); }
-#films .meta, .film-credit { color: #c9cffa; }
-#films .meta a { color: inherit; }
+.film-credit { color: #c9cffa; }
 
 /* Baby Boy fills its box like a streaming title: a still from the film that fades into
    the text. */
