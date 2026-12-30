@@ -51,7 +51,7 @@ h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.
 
 #projects, #photos { padding-block: clamp(4.5rem, 9vw, 8rem); }
 #photos { padding-top: 0; }
-.photos-banner { display: block; width: 100%; height: clamp(17rem, 38vw, 38rem); margin-bottom: clamp(3rem, 6vw, 5rem); object-fit: cover; object-position: 22% 60%; }
+.photos-banner { display: block; width: 100%; height: clamp(17rem, 38vw, 38rem); margin-bottom: clamp(3rem, 6vw, 5rem); object-fit: cover; object-position: 100% 60%; }
 p { text-wrap: pretty; }
 .intro { max-width: 48rem; margin-top: 1rem; }
 .meta { color: var(--muted); font-size: 1rem; }
@@ -75,7 +75,14 @@ p { text-wrap: pretty; }
 
 /* Opening */
 
-.hero { padding-top: 5rem; overflow: hidden; }
+.hero { position: relative; padding-top: 5rem; overflow: hidden; }
+
+/* One slanted green panel: the hero draws it full height, and the nav bar keeps
+   a strip of it behind the links. Both start at --edge and lean by the same angle. */
+.hero, .nav { --edge: calc(50% + var(--page) / 2 - 24rem); }
+.hero::before, .nav::before { content: ''; position: absolute; inset: 0 -30rem 0 var(--edge); background: var(--green); transform: skewX(-11.3deg); transform-origin: 0 0; }
+.nav { overflow: hidden; }
+.nav .wrap, .hero-body { position: relative; }
 h1 { color: var(--blue); }
 .hero a:not(.button), #films a:not(.button) { color: inherit; }
 /* Clear over the opening, then a white bar that follows the page down */
@@ -98,7 +105,6 @@ h1 { color: var(--blue); }
 /* The portrait is cropped at his shoulder, so it sits against the edge of the window. */
 /* The green slab runs to the right and top edges of the window; the portrait stands on the bottom edge */
 .portrait { position: relative; }
-.portrait::before { content: ''; position: absolute; left: 6%; right: -50vw; top: -12rem; bottom: 0; background: var(--green); clip-path: polygon(11rem 0, 100% 0, 100% 100%, 0 100%); }
 .portrait img { position: relative; width: min(100%, 36rem); margin-left: auto; margin-right: calc((var(--page) - 100vw) / 2); touch-action: manipulation; }
 
 /* Projects */
@@ -232,11 +238,17 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .verdict strong { display: block; color: var(--blue); font-size: clamp(3rem, 10vw, 7rem); font-weight: 700; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; }
 .viewer-bar button[hidden] { display: none; }
 
+@media (max-width: 1150px) {
+    .hero, .nav { --edge: calc(50% + var(--page) / 2 - 22rem); }
+    .nav-links { column-gap: 1rem; }
+}
+
 @media (max-width: 900px) {
     .hero-body, .lead-project, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
     .leadership dd { grid-column: auto; margin-top: 0; }
     .hero-text { padding-block: 1.5rem 0; }
-    .portrait::before { top: 0; left: -2rem; clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%); }
+    .hero::before, .nav:not(.scrolled)::before { display: none; }
+    .portrait::before { content: ''; position: absolute; inset: 0 -50vw 0 -2rem; background: var(--green); clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%); }
     .portrait img { width: min(100%, 26rem); }
     .film-grid, .film-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .projects > li { grid-template-columns: minmax(0, 1fr); }
@@ -253,6 +265,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
     .nav-links { width: 100%; justify-content: space-between; gap: 0.25rem 0.5rem; }
     .nav .wrap { padding-block: 1.25rem; }
     .nav.scrolled .nav-name { display: none; }
+    .nav { --edge: -10rem; }
     .hero { padding-top: 6.25rem; }
     .film-grid { gap: 1.5rem 0.9rem; }
     .film-title, .film-credit { font-size: 1rem; }
