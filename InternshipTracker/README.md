@@ -165,5 +165,5 @@ minute to wake; the page shows "Waking up the server…" while it does.
 ---
 
 Built by **Ajay Vijay Anand**, Electrical & Electronic Engineering, NTU Singapore.
-[Portfolio](https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/) ·
+[Portfolio](https://ajayvijayanand.github.io/) ·
 [LinkedIn](https://linkedin.com/in/ajay-vijay-anand-2734ab185)

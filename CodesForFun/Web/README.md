@@ -10,4 +10,4 @@ An early look at how a web form talks to a database.
 The MySQL password is read from the `DB_PASSWORD` environment variable.
 
 Built with HTML, PHP and MySQL. For newer web work, see the
-[portfolio website](../../PortfolioWebsite).
+[portfolio website](https://github.com/AjayVijayanand/AjayVijayanand.github.io).
