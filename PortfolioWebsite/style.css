@@ -141,8 +141,14 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .frame img, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film-title { display: block; margin-top: 0.7rem; font-weight: 600; line-height: 1.25; }
 .film:hover .film-title { text-decoration: underline; }
-.film-credit, .film-where { display: block; font-size: 1rem; }
-.film-where { color: var(--green); }
+.film-credit, .film-date { display: block; font-size: 1rem; }
+.film-date { color: var(--green); }
+
+/* Corner badge: a triangle plays here, an arrow leaves for Instagram. The word slides out when pointed at. */
+.badge { position: absolute; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; height: 2.75rem; background: var(--green); color: var(--blue); font-weight: 600; }
+.badge svg { flex: none; width: 2.75rem; padding: 0.7rem; fill: currentColor; }
+.badge span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.25s, padding 0.25s; }
+.film:hover .badge span, .film:focus-visible .badge span { max-width: 7rem; padding-right: 0.9rem; }
 
 /* Photos */
 
@@ -217,6 +223,8 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 @media (max-width: 560px) {
+    .badge { height: 2.25rem; }
+    .badge svg { width: 2.25rem; padding: 0.55rem; }
     .strip { grid-template-columns: repeat(3, 1fr); }
     .strip span:nth-child(n + 4) { display: none; }
     .feature { margin-inline: calc((var(--page) - 100vw) / 2); }
@@ -236,4 +244,5 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .badge span { transition: none; }
 }
