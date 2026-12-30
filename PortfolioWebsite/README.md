@@ -1,6 +1,6 @@
 # Portfolio website
 
-My personal site, written by hand in HTML, CSS and a little JavaScript with no
+My personal site, built with plain HTML, CSS and a little JavaScript, with no
 framework or build step.
 
 Live at <https://ajayvijayanand.github.io/MyCodingJournal/PortfolioWebsite/>
