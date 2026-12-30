@@ -70,11 +70,6 @@ p { text-wrap: pretty; }
 #films .button.quiet { background: none; border-color: currentColor; color: var(--paper); }
 #films .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
 
-/* Gently rounded pictures and boxes. The hero slab and the full-width bands stay sharp. */
-.feature, .lead-project { border-radius: 20px; overflow: hidden; }
-.still, .frame, .bio img { border-radius: 12px; overflow: hidden; }
-.gallery button { border-radius: 8px; }
-
 /* Opening */
 
 .hero { overflow: hidden; }
@@ -224,7 +219,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 @media (max-width: 560px) {
     .strip { grid-template-columns: repeat(3, 1fr); }
     .strip span:nth-child(n + 4) { display: none; }
-    .feature { margin-inline: calc((var(--page) - 100vw) / 2); border-radius: 0; }
+    .feature { margin-inline: calc((var(--page) - 100vw) / 2); }
     .feature h3 { font-size: 17vw; }
     .nav-links { gap: 0.25rem 1.1rem; }
     .film-grid { gap: 1.5rem 0.9rem; }
