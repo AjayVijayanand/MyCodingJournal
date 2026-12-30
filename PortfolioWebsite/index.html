@@ -15,7 +15,7 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=19">
+    <link rel="stylesheet" href="style.css?v=21">
 </head>
 
 <body>
@@ -38,7 +38,7 @@
         <div class="hero-body wrap">
             <div class="hero-text">
                 <h1><span>Coder at&nbsp;heart.</span> <span>Camera in&nbsp;hand.</span></h1>
-                <p>I’m Ajay, a third-year Electrical and Electronic Engineering student at NTU Singapore. I write software, build circuits and shoot films.</p>
+                <p>I’m Ajay, a third-year Electrical and Electronic Engineering student at NTU Singapore. I&nbsp;write software, build circuits and shoot films.</p>
                 <div class="actions">
                     <a class="button" href="#projects">See projects</a>
                     <a class="button quiet" href="#films">Watch films</a>
@@ -158,7 +158,6 @@
                         <p class="story">A boy who spends his days alone sets out with a letter for his mother’s birthday.</p>
                         <div class="actions">
                             <a class="button" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play</a>
-                            <a class="button quiet" href="https://www.youtube.com/watch?v=R_5pw_DuFlo&amp;t=387s" data-youtube="R_5pw_DuFlo" data-start="387" data-end="395" data-title="Baby Boy, the ring shot" target="_blank" rel="noopener">Watch the ring shot</a>
                             <a class="button quiet" href="https://www.imdb.com/name/nm17323222/">See my IMDb page</a>
                         </div>
                     </div>
@@ -362,12 +361,14 @@
             </div>
         </section>
 
-        <section id="photos" class="wrap">
+        <section id="photos">
+            <img class="photos-banner" src="photos-banner.jpg" width="2400" height="1079" loading="lazy" alt="Ajay photographing a snow-streaked mountain in Canada">
+            <div class="wrap">
             <h2>Photos</h2>
             <p class="intro">Race cars, street corners, mountains and city lights, from Singapore to Canada.</p>
             <div id="gallery" class="gallery"></div>
             <button class="button outline" type="button" id="more-photos" hidden>Show all photos</button>
-
+            </div>
         </section>
 
         <section class="instagram" aria-labelledby="instagram-name">
@@ -531,6 +532,6 @@
         <div class="viewer-bar"><button type="button" data-again hidden>Go again</button><button type="button" data-close>Close</button></div>
     </dialog>
 
-    <script src="script.js?v=19"></script>
+    <script src="script.js?v=21"></script>
 </body>
 </html>

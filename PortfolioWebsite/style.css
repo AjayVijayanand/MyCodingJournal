@@ -50,6 +50,8 @@ h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1
 h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 
 #projects, #photos { padding-block: clamp(4.5rem, 9vw, 8rem); }
+#photos { padding-top: 0; }
+.photos-banner { display: block; width: 100%; height: clamp(17rem, 38vw, 38rem); margin-bottom: clamp(3rem, 6vw, 5rem); object-fit: cover; object-position: 100% 60%; }
 p { text-wrap: pretty; }
 .intro { max-width: 48rem; margin-top: 1rem; }
 .meta { color: var(--muted); font-size: 1rem; }

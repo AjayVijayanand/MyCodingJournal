@@ -1,10 +1,9 @@
 document.documentElement.classList.add('js');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function youtube(id, title, start, end) {
+function youtube(id, title) {
   const frame = document.createElement('iframe');
-  const clip = start ? `&start=${start}&end=${end}&rel=0` : '';   // plays only that part
-  frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1${clip}`;
+  frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
   frame.title = title;
   frame.allow = 'autoplay; encrypted-media; fullscreen';
   frame.allowFullscreen = true;
@@ -45,7 +44,7 @@ document.querySelectorAll('[data-youtube]').forEach((link) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;   // let people open a new tab
     event.preventDefault();
     const title = link.dataset.title || link.querySelector('.film-title').textContent;
-    screen.replaceChildren(youtube(link.dataset.youtube, title, link.dataset.start, link.dataset.end));
+    screen.replaceChildren(youtube(link.dataset.youtube, title));
     theatre.showModal();
   });
 });
