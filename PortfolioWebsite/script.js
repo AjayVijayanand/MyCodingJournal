@@ -82,18 +82,24 @@ moreFilms.addEventListener('click', () => {
 // writes it). FAVOURITES come first and are the only ones shown until "Show all".
 
 const FAVOURITES = {
+  'ARV03358.jpg': 'A man in silhouette facing the CN Tower and the Toronto skyline at sunset',
   'ARV05722.jpg': 'An orange McLaren Formula 1 car at speed',
+  'ARV02938.jpg': 'A bright blue lake winding between snowy mountains and forest',
   'DSC09132.jpg': 'Rows of glowing mosaic lanterns',
-  'DSC09478.jpg': 'A pink water lily with a yellow centre',
+  'ARV03148.jpg': 'A red and white six-wheeled glacier bus below snowy mountains',
   'DSC09180.jpg': 'The honeycomb facade of a curved tower',
-  'DSC09590.jpg': 'A brightly painted dragon sculpture',
-  'ARV05478.jpg': 'A teal Formula 1 car blurred by speed',
-  'DSC09156.jpg': 'Colourful fabric strung across a street of murals',
-  'ARV03339.jpg': 'The CN Tower and Toronto skyline at sunset',
-  'DSC09540.jpg': 'A black and white cat asleep on a yellow ledge',
-  'DSC09728.jpg': 'A waterfall running down a rock face in a forest',
   'IMG_1906.jpg': 'A turquoise lake between mountains, with boulders on the shore',
-  'ARV05768.jpg': 'A red and white Formula 1 car on the Singapore street circuit',
+  'DSC09478.jpg': 'A pink water lily with a yellow centre',
+  'ARV01211.jpg': 'A pink and blue Formula 1 car seen through a fence',
+  'DSC09590.jpg': 'A brightly painted dragon sculpture',
+  'ARV02858.jpg': 'Looking straight up through tall trees in a forest',
+  'ARV05478.jpg': 'A teal Formula 1 car blurred by speed',
+  'ARV01411.jpg': 'The front wheel of a black and teal Mercedes Formula 1 car on display',
+  'DSC09156.jpg': 'Colourful fabric strung across a street of murals',
+  'IMG_2519.jpg': 'Trees and blue sky mirrored in still water',
+  'DSC09540.jpg': 'A black and white cat asleep on a yellow ledge',
+  'ARV03398.jpg': 'A red hand on a pedestrian signal at night',
+  'DSC09728.jpg': 'A waterfall running down a rock face in a forest',
 };
 const GAP = 8;
 const gallery = document.getElementById('gallery');
@@ -154,7 +160,8 @@ viewer.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') view(current - 1);
 });
 
-fetch('gallery/photos.json')
+// 'no-cache' makes the browser check for a newer list, so new photos show up at once
+fetch('gallery/photos.json', { cache: 'no-cache' })
   .then((response) => (response.ok ? response.json() : []))
   .then((list) => {
     const order = Object.keys(FAVOURITES);
