@@ -14,8 +14,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <!-- Raise the ?v= number here and on script.js after changing either file, so browsers fetch the new one -->
-    <link rel="stylesheet" href="style.css?v=25">
+    <!-- After changing a file whose address ends in ?v=, raise that number everywhere, so browsers fetch the new one -->
+    <link rel="stylesheet" href="style.css?v=31">
 </head>
 
 <body>
@@ -23,22 +23,22 @@
 
     <nav class="nav" aria-label="Sections">
         <div class="wrap">
-        <a class="nav-name" href="#top">Ajay Vijay Anand</a>
-        <div class="nav-links">
-            <a href="#projects">Projects</a>
-            <a href="#films">Films</a>
-            <a href="#photos">Photos</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </div>
+            <a class="nav-name" href="#top">Ajay Vijay Anand</a>
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#films">Films</a>
+                <a href="#photos">Photos</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
     </nav>
 
     <header class="hero" id="top">
         <div class="hero-body wrap">
             <div class="hero-text">
-                <h1><span>Coder at&nbsp;heart.</span> <span>Camera in&nbsp;hand.</span></h1>
-                <p>I’m Ajay, a third-year Electrical and Electronic Engineering student at NTU Singapore. I&nbsp;write software, build circuits and shoot films.</p>
+                <h1><span>Coder at heart.</span> <span>Camera in hand.</span></h1>
+                <p><span>I’m Ajay, a third-year Electrical and Electronic Engineering student at NTU&nbsp;Singapore.</span> <span>I write software, build circuits and shoot&nbsp;films.</span></p>
                 <div class="actions">
                     <a class="button" href="#projects">See projects</a>
                     <a class="button quiet" href="#films">Watch films</a>
@@ -46,7 +46,7 @@
             </div>
 
             <div class="portrait">
-                <img id="portrait" src="portrait.webp" width="1260" height="1560" alt="Ajay looking out of a window with his camera in hand, tinted blue and white">
+                <img id="portrait" src="portrait.webp?v=31" width="1100" height="1360" alt="Ajay with a camera resting on his shoulder, tinted blue and white">
             </div>
         </div>
     </header>
@@ -150,7 +150,7 @@
 
                 <article class="feature">
                     <a class="still" href="https://www.youtube.com/watch?v=R_5pw_DuFlo" data-youtube="R_5pw_DuFlo" data-title="Baby Boy, short film" target="_blank" rel="noopener">
-                        <img src="films/baby-boy.jpg" width="1920" height="798" alt="A still from Baby Boy: the boy leans over a desk, writing with a white pen">
+                        <img src="films/baby-boy.jpg?v=31" width="1920" height="798" alt="A still from Baby Boy: the boy leans over a desk, writing with a white pen">
                     </a>
                     <div class="feature-text">
                         <h3>Baby Boy</h3>
@@ -362,12 +362,12 @@
         </section>
 
         <section id="photos">
-            <img class="photos-banner" src="photos-banner.jpg?v=25" width="2400" height="1079" loading="lazy" alt="Ajay photographing a snow-streaked mountain in Canada">
+            <img class="photos-banner" src="photos-banner.webp?v=31" width="2400" height="1079" loading="lazy" alt="Ajay photographing a snow-streaked mountain in Canada">
             <div class="wrap">
-            <h2>Photos</h2>
-            <p class="intro">Race cars, street corners, mountains and city lights, from Singapore to Canada.</p>
-            <div id="gallery" class="gallery"></div>
-            <button class="button outline" type="button" id="more-photos" hidden>Show all photos</button>
+                <h2>Photos</h2>
+                <p class="intro">Race cars, street corners, mountains and city lights, from Singapore to Canada.</p>
+                <div id="gallery" class="gallery"></div>
+                <button class="button quiet" type="button" id="more-photos" hidden>Show all photos</button>
             </div>
         </section>
 
@@ -377,11 +377,11 @@
                 <p>New photos and montages land on my Instagram first: race nights, long trips and whatever I had a camera out for.</p>
             </div>
             <a class="strip" href="https://www.instagram.com/sleepykamkoala/" aria-label="See my latest posts on Instagram">
-                <span><img src="instagram/1.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/1-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/2.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/2-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/3.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/3-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/4.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/4-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
-                <span><img src="instagram/5.jpg" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/5-blue.jpg" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/1.jpg?v=31" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/1-blue.jpg?v=31" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/2.jpg?v=31" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/2-blue.jpg?v=31" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/3.jpg?v=31" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/3-blue.jpg?v=31" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/4.jpg?v=31" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/4-blue.jpg?v=31" width="560" height="700" alt="" loading="lazy"></span>
+                <span><img src="instagram/5.jpg?v=31" width="560" height="700" alt="" loading="lazy"><img class="tint" src="instagram/5-blue.jpg?v=31" width="560" height="700" alt="" loading="lazy"></span>
             </a>
         </section>
 
@@ -389,7 +389,7 @@
             <div class="wrap">
                 <h2>About</h2>
                 <div class="bio">
-                    <img src="ajay.jpg" width="1600" height="1066" loading="lazy" alt="Ajay smiling in front of snow-capped mountains in Canada">
+                    <img src="ajay.jpg?v=31" width="1600" height="1066" loading="lazy" alt="Ajay smiling in front of snow-capped mountains in Canada">
                     <div>
                         <p>What I enjoy most is using technology to help people: automating a tedious workflow, or building a tool that gives someone their afternoon back.</p>
                         <p>Engineering taught me how systems work underneath, from op-amps to microcontrollers. Photography and film taught me to notice things and to finish what I start.</p>
@@ -510,7 +510,7 @@
                 <a href="https://www.instagram.com/sleepykamkoala/">Instagram</a>
                 <a href="https://www.imdb.com/name/nm17323222/">IMDb</a>
             </nav>
-            <p class="hint">Formula 1 fan? <span class="with-keyboard">Try the Konami code.</span><span class="with-touch">Tap my portrait five times.</span></p>
+            <p class="hint">Fancy a quick game? <span class="with-keyboard">Try the Konami code.</span><span class="with-touch">Tap my portrait five times.</span></p>
         </div>
     </footer>
 
@@ -526,12 +526,34 @@
         <div class="screen"></div>
         <div class="viewer-bar"><button type="button" data-close autofocus>Close</button></div>
     </dialog>
-    <dialog id="lights" tabindex="-1" aria-label="Formula 1 start lights">
-        <canvas aria-hidden="true"></canvas>
-        <div class="verdict" role="status"></div>
-        <div class="viewer-bar"><button type="button" data-again hidden>Go again</button><button type="button" data-close>Close</button></div>
+    <dialog id="arcade" aria-label="Three small games">
+        <div class="panel" id="lights" tabindex="-1">
+            <canvas aria-hidden="true"></canvas>
+            <div class="verdict" role="status"></div>
+        </div>
+        <div class="panel" id="cricket" hidden>
+            <h2>Hand cricket</h2>
+            <p class="score"></p>
+            <div class="hands"><p>You <strong></strong></p><p>Computer <strong></strong></p></div>
+            <p class="umpire" role="status"></p>
+            <div class="shots">
+                <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button>
+            </div>
+            <p class="source">Rewritten from <a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/Games">my Python game</a></p>
+        </div>
+        <div class="panel" id="kolam" hidden>
+            <canvas role="img" aria-label="A kolam drawing itself in white lines around green dots"></canvas>
+            <p class="source">Rewritten from <a href="https://github.com/AjayVijayanand/MyCodingJournal/tree/main/CodesForFun/Python/Turtles">my Python turtle drawings</a></p>
+        </div>
+        <div class="viewer-bar">
+            <button type="button" data-panel="lights">Start lights</button>
+            <button type="button" data-panel="cricket">Hand cricket</button>
+            <button type="button" data-panel="kolam">Kolam</button>
+            <button class="next" type="button" data-again hidden></button>
+            <button type="button" data-close>Close</button>
+        </div>
     </dialog>
 
-    <script src="script.js?v=25"></script>
+    <script src="script.js?v=31"></script>
 </body>
 </html>

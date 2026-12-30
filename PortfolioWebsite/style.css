@@ -43,9 +43,9 @@ a:hover { color: var(--purple); text-decoration-thickness: 3px; }
 .skip:focus { left: 1rem; top: 1rem; padding: 0.5rem 1rem; background: var(--paper); }
 
 h1, h2, h3, .nav-name, .email { font-stretch: 125%; text-wrap: balance; }
-h1 { font-size: clamp(3.4rem, 7.2vw, 6rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
-h1 span { display: block; }
-h1 span + span { margin-top: 0.12em; }
+h1 { font-size: min(5.4vw, 4.75rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; }
+h1 span { display: block; white-space: nowrap; }
+h1 span + span { margin-top: 0.1em; }
 h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
 h3 { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 
@@ -67,8 +67,8 @@ p { text-wrap: pretty; }
     text-decoration: none;
 }
 .button:hover { background: var(--purple); border-color: var(--purple); }
-.button.quiet, .button.outline { background: none; border-color: currentColor; color: var(--blue); }
-.button.quiet:hover, .button.outline:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
+.button.quiet { background: none; border-color: currentColor; color: var(--blue); }
+.button.quiet:hover { background: var(--blue); border-color: var(--blue); color: var(--paper); }
 #films .button { background: var(--green); border-color: var(--green); color: var(--ink); }
 #films .button.quiet { background: none; border-color: currentColor; color: var(--paper); }
 #films .button:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
@@ -84,28 +84,27 @@ p { text-wrap: pretty; }
 .nav { overflow: hidden; }
 .nav .wrap, .hero-body { position: relative; }
 h1 { color: var(--blue); }
-.hero a:not(.button), #films a:not(.button) { color: inherit; }
-/* Clear over the opening, then a white bar that follows the page down */
+#films a:not(.button) { color: inherit; }
+/* Clear over the opening, then a white bar with the green behind the links */
 .nav { position: fixed; inset: 0 0 auto; z-index: 3; transition: background-color 0.2s, box-shadow 0.2s; }
 .nav .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 2rem; padding-block: 1.5rem; transition: padding 0.2s; }
 .nav.scrolled { background: var(--paper); box-shadow: 0 1px 0 var(--line); }
 .nav.scrolled .wrap { padding-block: 0.8rem 0.7rem; }
-.nav a { color: inherit; }
+.nav a { color: inherit; text-decoration: none; }
 .nav [aria-current] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.4em; }
-.nav a { text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
 .nav-name { font-weight: 700; font-size: 1.2rem; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 500; }
 
 .hero-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
 .hero-text { align-self: center; padding-block: 2rem 4rem; }
-.hero-text p { max-width: 34rem; text-wrap: balance; margin-top: 1.5rem; font-size: 1.25rem; }
+.hero-text p { margin-top: 1.5rem; font-size: 1.15rem; }
+/* Where there is room, one line for each sentence, as wide as the headline */
+@media (min-width: 1280px), (min-width: 720px) and (max-width: 900px) { .hero-text p span { display: block; white-space: nowrap; } }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 
-/* The portrait is cropped at his shoulder, so it sits against the edge of the window. */
-/* The green slab runs to the right and top edges of the window; the portrait stands on the bottom edge */
 .portrait { position: relative; }
-.portrait img { position: relative; width: min(100%, 36rem); margin-left: auto; margin-right: calc((var(--page) - 100vw) / 2); touch-action: manipulation; }
+.portrait img { position: relative; width: min(100%, 36rem); margin-inline: auto; touch-action: manipulation; }
 
 /* Projects */
 
@@ -126,8 +125,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 /* Films */
 
 #films { padding-block: clamp(4.5rem, 9vw, 8rem); background: var(--blue); color: var(--paper); }
-#films .meta, .film-credit { color: #c9cffa; }
-#films .meta a { color: inherit; }
+.film-credit { color: #c9cffa; }
 
 /* Baby Boy fills its box like a streaming title: a still from the film that fades into
    the text. */
@@ -187,8 +185,8 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 .strip span:hover .tint { opacity: 0; }
 .instagram :focus-visible { outline-color: var(--blue); }
 
-#viewer, #theatre, #lights { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--ink); color: var(--paper); }
-#viewer[open], #theatre[open], #lights[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#viewer, #theatre, #arcade { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--ink); color: var(--paper); }
+#viewer[open], #theatre[open], #arcade[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 #viewer img { width: 100%; height: 100%; object-fit: contain; }
 .screen { display: grid; place-items: center; min-height: 0; }
 .screen iframe { width: min(100vw, (100dvh - 4.5rem) * 16 / 9); aspect-ratio: 16 / 9; border: 0; }
@@ -230,12 +228,32 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 
 /* Konami code */
 
-#lights { outline: 0; user-select: none; touch-action: manipulation; }
+#arcade { user-select: none; touch-action: manipulation; }
+.panel { min-height: 0; outline: 0; }
+#arcade .panel[hidden] { display: none; }
+#lights { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 #lights canvas { grid-area: 1 / 1; width: 100%; height: 100%; }
 .verdict { grid-area: 1 / 1; place-self: end center; margin: 1rem; padding: 1.25rem 2rem; background: var(--paper); color: var(--ink); font-size: 1.25rem; text-align: center; }
+.verdict { text-wrap: balance; }
 .verdict:has(strong) { align-self: center; }
 .verdict:empty { display: none; }
 .verdict strong { display: block; color: var(--blue); font-size: clamp(3rem, 10vw, 7rem); font-weight: 700; font-stretch: 125%; line-height: 1; letter-spacing: -0.03em; }
+#cricket { place-self: center; width: min(44rem, 100vw - 2.5rem); max-height: 100%; overflow-y: auto; padding: 4px; text-align: center; }
+.score { margin-top: 0.5rem; color: var(--green); font-size: 1.35rem; font-weight: 600; }
+.hands { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(1rem, 4vh, 2.5rem); font-size: 1.25rem; font-weight: 600; }
+.hands strong { display: block; font-size: min(24vh, 28vw, 13rem); font-weight: 700; font-stretch: 125%; line-height: 1; }
+.umpire { display: grid; align-content: center; min-height: 4.8em; margin-block: 0.5rem; font-size: 1.25rem; text-wrap: balance; }
+.shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+.shots button { padding: 0.6rem 0 0.5rem; border: 2px solid var(--green); border-radius: 99px; background: var(--green); color: var(--ink); font-size: 1.35rem; font-weight: 700; }
+.shots button:hover { background: var(--paper); border-color: var(--paper); }
+.shots button:disabled { opacity: 0.35; }
+.source { margin-top: 1.25rem; color: #c9cffa; font-size: 1rem; text-align: center; }
+.source a { color: inherit; }
+#kolam { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: clamp(1.25rem, 4vh, 3rem) 1.25rem 0; }
+#kolam canvas { width: 100%; height: 100%; min-height: 0; }
+#arcade .viewer-bar { flex-wrap: wrap; }
+#arcade [aria-pressed='true'] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+#arcade .next { background: var(--green); border-color: var(--green); color: var(--ink); }
 .viewer-bar button[hidden] { display: none; }
 
 @media (max-width: 1150px) {
@@ -246,6 +264,7 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 @media (max-width: 900px) {
     .hero-body, .lead-project, .bio, .facts, .leadership dl > div { grid-template-columns: minmax(0, 1fr); }
     .leadership dd { grid-column: auto; margin-top: 0; }
+    h1 { font-size: min(10.4vw, 4.75rem); }
     .hero-text { padding-block: 1.5rem 0; }
     .hero::before, .nav:not(.scrolled)::before { display: none; }
     .portrait::before { content: ''; position: absolute; inset: 0 -50vw 0 -2rem; background: var(--green); clip-path: polygon(0 5rem, 100% 0, 100% 100%, 0 100%); }
@@ -273,6 +292,11 @@ summary { width: fit-content; color: var(--blue); font-weight: 600; cursor: poin
 }
 
 .with-touch { display: none; }
+@media (max-height: 560px) {
+    #cricket h2, #cricket .source { display: none; }
+    .umpire { min-height: 3em; }
+}
+
 @media (hover: none) {
     .with-keyboard { display: none; }
     .with-touch { display: inline; }
